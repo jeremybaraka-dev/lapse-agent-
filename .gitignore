@@ -1,0 +1,17 @@
+# dependencies and builds
+node_modules/
+dist/
+
+# local settings and keys: never commit these
+.env
+.env.local
+.env.*.local
+.claude/settings.local.json
+
+# Supabase CLI working files
+supabase/.temp/
+supabase/.branches/
+
+# system files
+.DS_Store
+Thumbs.db

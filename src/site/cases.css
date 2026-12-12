@@ -1,0 +1,325 @@
+/* ═══════════════════════ /02 on desktop: the fortnight as a case file, in four pages ═══════════════════════
+   Before, due, after, and the same fortnight with Lapse. Each page fills the screen and is set like an
+   editorial index (after the Studio 24-24 reference): the section's row along the top with its own page
+   struck through, then four facts on a fixed grid, the film framed in a blurred copy of itself on the
+   left, the story beside it and the countdown at the foot of the column like a page number.
+   The pages pile up as you scroll: the next slides over the last, which sinks back and dims.
+   Phones and tablets keep their own designs (the shelf, the cinema deck, the wallet). */
+
+.cases {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .problem {
+    background: #f6f6f4;
+  }
+  .fort__run,
+  .fix {
+    display: none;
+  }
+
+  .cases {
+    --fs: clamp(16px, 1.36vw, 24px); /* the size of the facts along the top */
+    --top: clamp(84px, 6.6vw, 128px); /* room for the site's header */
+    --g1: clamp(26px, 3.4svh, 50px); /* section row to the facts */
+    --g2: clamp(16px, 2vw, 32px); /* facts to the film */
+    --gb: clamp(26px, 4svh, 48px); /* under the film */
+    --ph: max(100svh, 540px); /* one page: always the window's own height, so nothing falls below it */
+    --cw: calc(100vw - 2 * var(--pad));
+    --mw: calc(var(--cw) * 0.625); /* the film's frame, as wide as the reference's picture */
+    --mh: min(calc(var(--mw) * 0.648), calc(var(--ph) - var(--top) - 2.4 * var(--fs) - var(--g1) - var(--g2) - var(--gb)));
+    --col: 23% 42% minmax(0, 1fr) auto;
+    --late: #e2401f;
+    display: block;
+    position: relative;
+    color: #111;
+    font-family: var(--heavy);
+    font-weight: 400;
+    font-stretch: 100%;
+  }
+  .cases__gap {
+    display: none;
+  }
+
+  /* ---------- a page ---------- */
+  .case {
+    position: relative;
+    height: var(--ph);
+    background: #f6f6f4;
+  }
+  .case__in {
+    position: relative;
+    height: 100%;
+    padding: var(--top) var(--pad) 0;
+    transform-origin: 50% 0;
+  }
+  .case__veil {
+    position: absolute;
+    inset: 0;
+    background: #0d0d0c;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* the section's row: what this is, the four pages (the one you are on struck through), the policy, the page number */
+  .cases__nav,
+  .case__meta {
+    display: grid;
+    grid-template-columns: var(--col);
+    align-items: baseline;
+    font-size: var(--fs);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+  }
+  .cases__nav {
+    margin-bottom: var(--g1);
+  }
+  .cases__nav > *,
+  .case__meta > * {
+    min-width: 0;
+    margin: 0;
+    font: inherit;
+  }
+  .cases__r {
+    justify-self: end;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .case__i {
+    margin-right: 0.7em;
+    font-size: 0.62em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    vertical-align: 0.22em;
+    color: #8c8b85;
+  }
+  .cases__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5em;
+  }
+  .cases__jump a {
+    color: #8c8b85;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.5s var(--ease), color 0.3s;
+  }
+  .cases__jump a:hover,
+  .cases__jump a:focus-visible {
+    color: #111;
+    background-size: 100% 1px;
+  }
+  .cases__jump a.is-here {
+    color: #111;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+  }
+
+  /* ---------- the film, framed in a blurred copy of itself ---------- */
+  .case__body {
+    display: grid;
+    grid-template-columns: var(--mw) minmax(0, 1fr);
+    gap: 0 calc(var(--cw) * 0.025);
+    margin-top: var(--g2);
+  }
+  .case__media {
+    position: relative;
+    height: var(--mh);
+    margin: 0;
+    overflow: hidden;
+    overflow: clip;
+    background: #d6d6d3;
+    isolation: isolate;
+  }
+  .case__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--bgimg) center / cover no-repeat;
+    filter: blur(30px) grayscale(1) contrast(1.04) brightness(1.02);
+    transform: scale(1.22);
+  }
+  /* the Lapse page keeps its colour: the only page in the file that isn't grey */
+  .case--lapse .case__bg {
+    filter: blur(30px) saturate(1.15);
+  }
+  .case__screen {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(88%, calc(var(--mh) * 0.84 * 16 / 9));
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    overflow: clip;
+    background: #0d0d0c;
+    box-shadow: 0 44px 80px -40px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.14);
+    transform: translate(-50%, -50%);
+  }
+  .case__screen > * {
+    position: absolute;
+    inset: 0;
+  }
+  .case__screen video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------- the story, a reference, and the countdown level with the film's bottom ---------- */
+  .case__side {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .case__text {
+    max-width: 22em;
+    margin: -0.18em 0 0;
+    font-size: clamp(18px, 1.5vw, 27px);
+    line-height: 1.3;
+    letter-spacing: -0.014em;
+    text-wrap: pretty;
+  }
+  .case__ref {
+    margin: clamp(16px, 1.6vw, 28px) 0 0;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #3d3d3a;
+  }
+  .case__num {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin: auto 0 0;
+    line-height: 1;
+  }
+  .case__num b {
+    display: flex;
+    height: 0.9em;
+    overflow: hidden;
+    overflow: clip;
+    margin-bottom: -0.06em;
+    font-size: clamp(96px, 10.6vw, 196px);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+  }
+  /* the countdown is a column of the days it passes through; it rolls to the last one */
+  .case__roll > span {
+    display: block;
+    flex: none;
+    align-self: flex-start;
+    transition: transform 0.85s var(--ease);
+  }
+  .case__roll i {
+    display: block;
+    height: 0.9em;
+    font-style: normal;
+  }
+  .case__num > span:last-child {
+    padding-bottom: 0.1em;
+    font-size: var(--fs);
+    letter-spacing: -0.012em;
+    white-space: nowrap;
+  }
+  /* past the date the countdown and its words turn red */
+  .case.is-late .case__num,
+  .case.is-late .case__meta p:nth-child(2) {
+    color: var(--late);
+  }
+  .case--lapse .case__num > span:last-child,
+  .case--lapse .case__meta p:nth-child(2) {
+    color: #2f6be0;
+  }
+  .case__num--lapse b {
+    align-items: flex-start;
+  }
+  .case__num--lapse .fodo--sep {
+    height: 0.9em;
+  }
+
+  /* ---------- the way a page arrives, once: the facts rise, the story follows, the count rolls ---------- */
+  html.js .case__meta > *,
+  html.js .case__text,
+  html.js .case__ref,
+  html.js .case__num > span:last-child {
+    transition: transform 1s var(--ease), opacity 0.8s var(--ease);
+  }
+  html.js .case:not(.is-in) .case__meta > * {
+    opacity: 0;
+    transform: translateY(0.7em);
+  }
+  .case__meta > :nth-child(2) {
+    transition-delay: 0.06s;
+  }
+  .case__meta > :nth-child(3) {
+    transition-delay: 0.12s;
+  }
+  .case__meta > :nth-child(4) {
+    transition-delay: 0.18s;
+  }
+  html.js .case__text,
+  html.js .case__ref {
+    transition-delay: 0.3s;
+  }
+  html.js .case:not(.is-in) .case__text,
+  html.js .case:not(.is-in) .case__ref {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  html.js .case__num b > span,
+  html.js .case__num b > .fodo {
+    transition: transform 0.85s var(--ease), translate 1.2s var(--ease) 0.45s;
+  }
+  html.js .case:not(.is-in) .case__num b > span {
+    translate: 0 100%;
+  }
+  html.js .case:not(.is-in) .case__num > span:last-child {
+    opacity: 0;
+  }
+}
+
+/* ---------- desktop with motion: the file room lifts off the first page, then the pages pile up ---------- */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .case {
+    position: sticky;
+    top: 0;
+  }
+  .case + .case,
+  .cases__gap + .case {
+    box-shadow: 0 -40px 60px -40px rgba(0, 0, 0, 0.28);
+  }
+  /* the first page stays put while the file room lifts off it (the gap is the room's height);
+     the second only starts to come up once the room has gone */
+  .cases__gap {
+    display: block;
+    height: max(100svh, 676px);
+  }
+}
+
+/* ═══════════════════════ /03 on desktop: the cards always fit the window ═══════════════════════
+   Each card keeps its designed shape and is scaled as a whole (--bk, worked out in site.js from the
+   room left under the heading), so on a short or zoomed screen nothing is cut off at the bottom */
+@media (min-width: 901px) {
+  .branches__pin {
+    min-height: 0;
+  }
+  .branches .bcard {
+    height: clamp(440px, calc(100svh - 380px), 520px);
+    zoom: var(--bk, 1);
+  }
+}
+/* short windows: the heading gives the cards its line of small print */
+@media (min-width: 901px) and (max-height: 720px) {
+  .branches__pin {
+    padding-top: 84px;
+  }
+  .branches__lede {
+    display: none;
+  }
+}
