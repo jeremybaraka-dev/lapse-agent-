@@ -1,0 +1,1505 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Lapse · the personal helper for insurance agents</title>
+    <meta name="description" content="Lapse keeps an insurance agent's whole book in one place: motor, medical, life, WIBA and property, across every insurer. It reminds, quotes, tracks valuations, premiums and commission, in English and Kiswahili." />
+    <meta name="theme-color" content="#f1f1ef" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- how the link looks when it's shared on WhatsApp, LinkedIn, X and the rest -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lapse" />
+    <meta property="og:locale" content="en_KE" />
+    <meta property="og:title" content="Lapse · the personal helper for insurance agents" />
+    <meta property="og:description" content="Every policy, every insurer, every renewal, on time. Reminders in English and Kiswahili, quotes across insurers, and your whole book in one place." />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lapse: every renewal, on time." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lapse · the personal helper for insurance agents" />
+    <meta name="twitter:description" content="Every policy, every insurer, every renewal, on time." />
+    <meta name="twitter:image" content="__SITE_URL__/og.png" />
+    <style>
+      /* until the stylesheet arrives, show only the page colour: no flash of unstyled text on refresh */
+      html { background: #f1f1ef; }
+      body { visibility: hidden; }
+    </style>
+  </head>
+  <body class="site is-loading">
+    <!-- Preloader: the word, and its full stop (built in site.js) -->
+    <div class="loader" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+    <header class="hdr">
+      <a href="#top" class="hdr__logo" aria-label="Lapse home">Lapse<i>®</i></a>
+      <p class="hdr__about">The personal helper for<br />insurance agents. Nairobi.</p>
+      <nav class="hdr__nav" aria-label="Main">
+        <a href="#problem" class="hdr__link"><span class="roll"><span>Why</span><span>Why</span></span></a>
+        <a href="#branches" class="hdr__link"><span class="roll"><span>Your book</span><span>Your book</span></span></a>
+        <a href="#pricing" class="hdr__link"><span class="roll"><span>Pricing</span><span>Pricing</span></span></a>
+      </nav>
+      <div class="hdr__right">
+        <a href="/dashboard.html" class="hdr__login">Log in</a>
+        <a href="/dashboard.html?start" class="btn btn--ink btn--sm hdr__start" data-magnetic data-cursor="Start">
+          <span class="roll"><span>Start free</span><span>Start free</span></span>
+          <span class="btn__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg></span>
+        </a>
+        <button type="button" class="hdr__menu" aria-expanded="false" aria-controls="mnav"><span class="hdr__burger" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button>
+      </div>
+    </header>
+
+    <!-- phones: the menu behind the labelled button in the header -->
+    <div class="mnav" id="mnav" hidden>
+      <div class="mnav__top">
+        <a href="#top" class="hdr__logo">Lapse<i>®</i></a>
+        <button type="button" class="mnav__x" aria-label="Close the menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <nav class="mnav__list" aria-label="Sections">
+        <a href="#problem">Why policies lapse</a>
+        <a href="#branches">Every branch, every insurer</a>
+        <a href="#quote">Motor quotes</a>
+        <a href="#lang">Reminders in Kiswahili</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#demo">Book a demo</a>
+      </nav>
+      <div class="mnav__acts">
+        <a href="/dashboard.html?start" class="mnav__start">Start free</a>
+        <a href="/dashboard.html" class="mnav__login">Log in</a>
+        <p>Already using Lapse? Log in and your book opens where you left it.</p>
+      </div>
+    </div>
+    <!-- phones: once the hero has gone by, one clear button at the foot of the screen -->
+    <div class="mcta" inert>
+      <a href="/dashboard.html?start" class="mcta__go">Start free <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+      <a href="/dashboard.html" class="mcta__in">Log in</a>
+    </div>
+    <main id="top">
+
+      <!-- ═══ 1. THE FILE ROOM: pull a client file off the shelf ═══ -->
+      <section class="store" aria-labelledby="hero-title">
+        <div class="store__glow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <svg class="vine vine--back" aria-hidden="true"></svg>
+        <h1 class="store__word" id="hero-title" aria-label="Lapse: the personal helper for insurance agents"><span data-letters>LAPSE</span></h1>
+        <svg class="vine vine--front" aria-hidden="true"></svg>
+
+        <!-- centre: the client file (the "cover") and its policy sliding out -->
+        <div class="deck" aria-hidden="true">
+          <article class="sheet">
+            <p class="sheet__k"><span data-f="k1">WIBA</span><b data-f="ins">CIC</b></p>
+            <p class="sheet__t" data-f="t1">14 staff</p>
+            <p class="sheet__p" data-f="p1">Payroll KES 8.4M</p>
+            <i></i><i class="s"></i><i></i><i class="s"></i><i></i>
+            <p class="sheet__row"><span>Premium</span><b data-f="prem">KES 50,400</b></p>
+            <p class="sheet__stamp" data-f="s1">Payroll due</p>
+          </article>
+          <div class="cover">
+            <p class="cover__top"><span>Client file</span><span data-f="no">Nº 001</span></p>
+            <p class="cover__ini" data-f="ini">BH</p>
+            <p class="cover__nm" data-f="name">Baraka Hardware</p>
+            <p class="cover__ft"><span data-f="clsins">WIBA · CIC</span><span data-f="where">Ruiru</span></p>
+          </div>
+        </div>
+
+        <p class="store__pill" aria-live="polite"><small>On the shelf</small><b class="pill__v"><span data-f="clsbig">WIBA</span></b><small>← → to flip</small></p>
+
+        <div class="shelf">
+          <div class="shelf__row" role="listbox" aria-label="Client files on the shelf"></div>
+        </div>
+        <p class="store__foot"><span>Pull a file from the shelf · ← → to flip</span><span>Every policy · every insurer · every client</span></p>
+      </section>
+
+      <!-- ═══ 3. BRANCHES: every class of business, magazine style ═══ -->
+      <section class="branches round-top" id="branches" aria-labelledby="branches-title">
+        <div class="branches__pin">
+          <p class="branches__word" aria-hidden="true">Every branch</p>
+          <header class="branches__head">
+            <p class="idx" aria-hidden="true">/03</p>
+            <h2 id="branches-title" class="h2">Every branch, <em>every insurer.</em></h2>
+            <p class="branches__lede">Motor, medical, life, WIBA, property and the rest, with every insurer you place them with, in one book. Each one has its own clock, and Lapse knows them all.</p>
+          </header>
+          <div class="branches__track">
+            <article class="bcard" style="--c: #ee4423" data-cls="Motor">
+              <header><span class="bcard__n">01</span><span class="bcard__k">General insurance</span></header>
+              <h3>Motor <em>cover</em></h3>
+              <div class="bcard__more"><div>
+              <div class="bcard__art bcard__art--car">
+                <svg viewBox="0 0 220 90" aria-hidden="true"><path d="M18 64h184M30 64V50l18-22c3-4 7-6 12-6h70c6 0 11 2 15 6l22 22 24 6v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="66" r="12" fill="#fffcf6" stroke="currentColor" stroke-width="3"/><circle cx="164" cy="66" r="12" fill="#fffcf6" stroke="currentColor" stroke-width="3"/><path d="M64 30h34v20H50zM106 30h28l18 20h-46z" fill="currentColor" opacity=".14"/></svg>
+                <span class="plate">KDA 314P</span>
+                <span class="bcard__chips"><b>Comprehensive</b><b>TPFT</b><b>TPO</b></span>
+              </div>
+              <ul><li>Private, commercial, PSV, taxi, boda boda</li><li>Sum insured, valuation date, add-ons</li><li>Digital certificate after every renewal</li></ul>
+              <p class="bcard__help">Books the valuation <em>before</em> the renewal, not after the claim.</p></div></div>
+            </article>
+            <article class="bcard" style="--c: #d9a52e" data-cls="Medical">
+              <header><span class="bcard__n">02</span><span class="bcard__k">Health</span></header>
+              <h3>Medical <em>cover</em></h3>
+              <div class="bcard__more"><div>
+              <div class="bcard__art bcard__art--fam">
+                <span class="fam"><i>WK</i><i>PK</i><i>ZK</i></span>
+                <span class="lim"><small>Inpatient</small><b style="--w: 100%"></b><small>Outpatient</small><b style="--w: 38%"></b><small>Maternity</small><b style="--w: 0%"></b></span>
+              </div>
+              <ul><li>Principal, spouse, children, staff schemes</li><li>Inpatient, outpatient, dental, optical limits</li><li>Annual renewals for families and SMEs</li></ul>
+              <p class="bcard__help">Remembers who's on the cover, so renewals never drop a child.</p></div></div>
+            </article>
+            <article class="bcard" style="--c: #d6338f" data-cls="Life">
+              <header><span class="bcard__n">03</span><span class="bcard__k">Long term</span></header>
+              <h3>Life <em>&amp; savings</em></h3>
+              <div class="bcard__more"><div>
+              <div class="bcard__art bcard__art--life">
+                <span class="tl"><i class="is-paid"></i><i class="is-paid"></i><i class="is-paid"></i><i class="is-miss"></i><i></i><i></i></span>
+                <span class="grace">30-day grace</span>
+              </div>
+              <ul><li>Education, term, whole life, last expense</li><li>Monthly, quarterly or annual premiums</li><li>Grace periods and revivals</li></ul>
+              <p class="bcard__help">Catches the missed premium <em>inside</em> the grace period, not after it.</p></div></div>
+            </article>
+            <article class="bcard" style="--c: #2b2b2b" data-cls="WIBA">
+              <header><span class="bcard__n">04</span><span class="bcard__k">Employers</span></header>
+              <h3>WIBA <em>cover</em></h3>
+              <div class="bcard__more"><div>
+              <div class="bcard__art bcard__art--wiba">
+                <span class="staff" data-staff="14"></span>
+                <span class="pay"><small>Declared payroll</small><b>KES 8.4M</b><small>14 staff</small></span>
+              </div>
+              <ul><li>Work injury benefits for every employer client</li><li>Payroll and staff numbers each year</li><li>Premium from declared earnings</li></ul>
+              <p class="bcard__help">Asks for the payroll declaration weeks before the cover renews.</p></div></div>
+            </article>
+            <article class="bcard" style="--c: #4f6fa8" data-cls="Property">
+              <header><span class="bcard__n">05</span><span class="bcard__k">Homes &amp; businesses</span></header>
+              <h3>Property <em>cover</em></h3>
+              <div class="bcard__more"><div>
+              <div class="bcard__art bcard__art--home">
+                <svg viewBox="0 0 160 100" aria-hidden="true"><path d="M20 92h120M34 92V48l46-34 46 34v44M66 92V64h28v28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="56" width="14" height="12" rx="2" fill="currentColor" opacity=".18"/><rect x="102" y="56" width="14" height="12" rx="2" fill="currentColor" opacity=".18"/></svg>
+                <span class="bcard__chips"><b>Domestic</b><b>Fire &amp; perils</b><b>Burglary</b></span>
+              </div>
+              <ul><li>Buildings, contents and stock values</li><li>Locations for every risk</li><li>Business packages for SMEs</li></ul>
+              <p class="bcard__help">Flags under-insurance when a shop's stock has doubled.</p></div></div>
+            </article>
+            <article class="bcard" style="--c: #1f9a8f" data-cls="Travel">
+              <header><span class="bcard__n">06</span><span class="bcard__k">And the rest</span></header>
+              <h3>Travel <em>&amp; more</em></h3>
+              <div class="bcard__more"><div>
+              <div class="bcard__art bcard__art--travel">
+                <svg viewBox="0 0 200 80" aria-hidden="true"><path d="M14 60C60 10 140 10 186 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/><circle cx="14" cy="60" r="5" fill="currentColor"/><circle cx="186" cy="50" r="5" fill="currentColor"/></svg>
+                <span class="bcard__chips"><b>NBO → DXB</b><b>Liability</b><b>Goods in transit</b></span>
+              </div>
+              <ul><li>Travel, public liability, goods in transit</li><li>Professional indemnity and more</li><li>Any cover with a start and an end</li></ul>
+              <p class="bcard__help">Wishes them a safe trip, and remembers the return date.</p></div></div>
+            </article>
+            <div class="bcard bcard--end">
+              <p class="hand">all in one book ✿</p>
+              <p class="bcard__endt">One desk. <em>Every insurer you place with.</em></p>
+              <a href="/dashboard.html" class="btn btn--ink" data-magnetic data-cursor="Open"><span class="roll"><span>See it with real examples</span><span>See it with real examples</span></span><span class="btn__icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a>
+            </div>
+          </div>
+          <p class="branches__hint" aria-hidden="true"><span class="branches__dots"><i style="--c: #ee4423" class="is-on"></i><i style="--c: #d9a52e"></i><i style="--c: #d6338f"></i><i style="--c: #2b2b2b"></i><i style="--c: #4f6fa8"></i><i style="--c: #1f9a8f"></i></span><span class="branches__cls">Motor</span> <span class="branches__count">01 / 06</span></p>
+        </div>
+        <!-- phones: the branches as posters: one bold opener, six branch posters to flick through, and a closing card -->
+        <div class="msc">
+          <h2 class="sr-only">Every branch, every insurer</h2>
+          <div class="msc__intro">
+            <p class="msc__top">One book for</p>
+            <p class="msc__giant" aria-hidden="true"><span>Every</span><span>branch.</span><span>Every</span><span>insurer.</span></p>
+            <svg class="msc__blob msc__blob--a" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="msc-ga" cx="0.32" cy="0.28" r="0.8"><stop offset="0" stop-color="#ff8cc8" /><stop offset="0.55" stop-color="#e0399a" /><stop offset="1" stop-color="#8c1158" /></radialGradient></defs><path d="M60 4c9 0 14 12 22 16s21-2 26 6-3 19-1 28 12 16 8 24-17 6-24 12-7 20-16 23-16-8-25-8-20 9-27 3 1-18-3-26-16-12-14-21 15-10 18-18-3-20 4-25 19 2 27-1z" fill="url(#msc-ga)" /></svg>
+            <svg class="msc__blob msc__blob--b" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="msc-gb" cx="0.3" cy="0.25" r="0.85"><stop offset="0" stop-color="#fff2a6" /><stop offset="0.5" stop-color="#f6d64f" /><stop offset="1" stop-color="#b88a0c" /></radialGradient></defs><path d="M60 6c20-8 46 4 52 26 5 18 22 22 26 42 5 26-16 48-42 46-16-1-24 12-42 10C28 128 8 108 12 84c3-17-10-28-8-46C6 18 38 14 60 6z" fill="url(#msc-gb)" /></svg>
+            <svg class="msc__blob msc__blob--c" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="msc-gc" cx="0.3" cy="0.25" r="0.85"><stop offset="0" stop-color="#ff9a7d" /><stop offset="0.5" stop-color="#ee4423" /><stop offset="1" stop-color="#8f1d06" /></radialGradient></defs><path d="M50 8c22-6 40 8 52 24 10 14 26 26 20 48-6 24-28 30-48 34-24 5-46-4-58-24C4 72 8 50 16 34 24 18 34 12 50 8z" fill="url(#msc-gc)" /></svg>
+            <p class="msc__lede">Motor, medical, life, WIBA, property and the rest, with every insurer you place them with, in one book. Each one has its own clock, and Lapse knows them all.</p>
+            <a href="#msc-deck" class="msc__start">See the six</a>
+          </div>
+          <div class="msc__deck" id="msc-deck">
+            <article class="msc__p" style="--c: #ee4423">
+              <div class="msc__up">
+                <p class="msc__k"><span>General insurance</span><span>01 / 06</span></p>
+                <h3 class="msc__name">Motor<br />cover</h3>
+                <p class="msc__tag">Comprehensive<br />TPFT · TPO</p>
+                <div class="msc__art" data-art="0" aria-hidden="true"></div>
+              </div>
+              <p class="msc__line">Books the valuation<br />before the renewal</p>
+            </article>
+            <article class="msc__p" style="--c: #d9a52e">
+              <div class="msc__up">
+                <p class="msc__k"><span>Health</span><span>02 / 06</span></p>
+                <h3 class="msc__name">Medical<br />cover</h3>
+                <p class="msc__tag">Inpatient<br />Outpatient · Maternity</p>
+                <div class="msc__art" data-art="1" aria-hidden="true"></div>
+              </div>
+              <p class="msc__line">Never drops a child<br />at renewal</p>
+            </article>
+            <article class="msc__p" style="--c: #d6338f">
+              <div class="msc__up">
+                <p class="msc__k"><span>Long term</span><span>03 / 06</span></p>
+                <h3 class="msc__name">Life &amp;<br />savings</h3>
+                <p class="msc__tag">Education · Term<br />Last expense</p>
+                <div class="msc__art" data-art="2" aria-hidden="true"></div>
+              </div>
+              <p class="msc__line">Catches the missed<br />premium in grace</p>
+            </article>
+            <article class="msc__p" style="--c: #2b2b2b">
+              <div class="msc__up">
+                <p class="msc__k"><span>Employers</span><span>04 / 06</span></p>
+                <h3 class="msc__name">WIBA<br />cover</h3>
+                <p class="msc__tag">14 staff<br />KES 8.4M payroll</p>
+                <div class="msc__art" data-art="3" aria-hidden="true"></div>
+              </div>
+              <p class="msc__line">Asks for the payroll<br />weeks early</p>
+            </article>
+            <article class="msc__p" style="--c: #4f6fa8">
+              <div class="msc__up">
+                <p class="msc__k"><span>Homes &amp; businesses</span><span>05 / 06</span></p>
+                <h3 class="msc__name">Property<br />cover</h3>
+                <p class="msc__tag">Domestic · Fire<br />Burglary</p>
+                <div class="msc__art" data-art="4" aria-hidden="true"></div>
+              </div>
+              <p class="msc__line">Flags it when the<br />stock has doubled</p>
+            </article>
+            <article class="msc__p" style="--c: #1f9a8f">
+              <div class="msc__up">
+                <p class="msc__k"><span>And the rest</span><span>06 / 06</span></p>
+                <h3 class="msc__name">Travel<br />&amp; more</h3>
+                <p class="msc__tag">Travel · Liability<br />Goods in transit</p>
+                <div class="msc__art" data-art="5" aria-hidden="true"></div>
+              </div>
+              <p class="msc__line">Remembers the<br />return date</p>
+            </article>
+            <article class="msc__p msc__p--end">
+              <svg class="msc__bg" viewBox="0 0 340 560" preserveAspectRatio="none" aria-hidden="true"><path d="M350 150c-46-4-80 22-86 60-6 40 26 58 20 92-5 28-34 38-30 64 2 14 14 22 30 26h66z" /></svg>
+              <h3 class="msc__ask">All in<br />one book?</h3>
+              <p class="msc__say">Every class you sell, with every insurer you place with, on one desk. Open it with real examples.</p>
+              <ul class="msc__stats">
+                <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M58 4c26 0 44 18 50 40 4 16 18 26 14 48-5 28-34 36-58 32-20-3-36 6-50-12C2 96 14 76 10 58 6 36 26 4 58 4z" /></svg><b>6</b><span>branches</span></li>
+                <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6c20-8 46 4 52 26 5 18 22 22 26 42 5 26-16 48-42 46-16-1-24 12-42 10C28 128 8 108 12 84c3-17-10-28-8-46C6 18 38 14 60 6z" /></svg><b>12</b><span>insurers</span></li>
+                <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M50 8c22-6 40 8 52 24 10 14 26 26 20 48-6 24-28 30-48 34-24 5-46-4-58-24C4 72 8 50 16 34 24 18 34 12 50 8z" /></svg><b>1</b><span>desk</span></li>
+              </ul>
+              <a href="/dashboard.html?start" class="msc__go">Try it free →</a>
+            </article>
+          </div>
+          <p class="msc__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+        </div>
+      </section>
+
+      <!-- ═══ 4. MOTOR: the quote builds itself ═══ -->
+      <section class="motor" id="quote" aria-labelledby="motor-title">
+        <div class="motor__pin">
+          <div class="motor__copy">
+            <p class="idx" data-reveal aria-hidden="true">/04</p>
+            <h2 id="motor-title" class="h2" data-split>Five insurers. One quote. <em>Levies included.</em></h2>
+            <p class="lead" data-reveal>Put the car in once. Lapse prices it with every insurer you work with, adds the add-ons, training levy, PHCF and stamp duty, and shows your commission on each.</p>
+            <div class="mq" aria-live="polite">
+              <p class="mq__k"><span>Total to pay</span><b data-mq-ins>APA</b></p>
+              <p class="mq__v"><small>KES</small><span data-mq-v>0</span></p>
+              <p class="mq__c">Your commission <b data-mq-c>KES 0</b></p>
+            </div>
+            <ol class="compare" data-compare></ol>
+            <p class="fine" data-reveal>Sample rates for illustration. In the app you set your insurers' real rates.</p>
+          </div>
+          <div class="motor__right">
+            <div class="paper">
+              <p class="paper__head"><span>Quote</span><b data-best-name>APA</b></p>
+              <p class="paper__tabs" role="group" aria-label="Show"><button type="button" class="is-on" data-pl="all">All</button><button type="button" data-pl="prem">Premium</button><button type="button" data-pl="levy">Levies</button></p>
+              <p class="paper__car"><span class="plate">KDA 314P</span> Toyota Fielder 2017 · comprehensive · <b>KES 1,350,000</b></p>
+              <ul class="paper__lines" data-lines></ul>
+              <p class="paper__total"><span>Total to pay</span><b data-total>KES 0</b></p>
+              <p class="paper__you"><span>Your commission</span><b data-comm>KES 0</b></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 2. PROBLEM: one fortnight, one policy, seven things that happened. The photo that's open walks along the row
+           a day at a time while the line underneath counts down: 14 days to go … lapsed, quietly. Then the answer. ═══ -->
+      <section class="problem" id="problem" aria-labelledby="problem-title">
+        <!-- phones: the fortnight as a shelf of seven covers (the covers are the photographs below, copied in) -->
+        <div class="mshelf">
+          <div class="mshelf__note">
+            <span class="mshelf__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9h4M1.5 12.5h5M2.5 16h4" /><path d="M14.5 2.5 9 13h5l-2 8.5 7.5-12h-5.2z" /></svg></span>
+            <p><b>KDA 314P renews on 14 March</b><small>Britam · comprehensive · KES 56,330</small></p>
+            <span class="mshelf__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <h2 class="mshelf__t">Seven things<br />happened.<br />Nobody rang.</h2>
+          <div class="mshelf__row">
+            <b>The fortnight</b>
+            <span><button type="button" data-ms="prev" aria-label="The day before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button><em data-ms-count>7 days</em><button type="button" data-ms="next" aria-label="The next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button></span>
+          </div>
+          <div class="mshelf__shelf">
+            <ol class="mshelf__books" aria-label="The fortnight, day by day"></ol>
+            <i class="mshelf__glass" aria-hidden="true"></i>
+          </div>
+          <div class="mshelf__tabs" role="group" aria-label="Show">
+            <button type="button" class="is-on" data-mt="all" aria-pressed="true">All <b>7</b></button>
+            <button type="button" data-mt="before" aria-pressed="false">Before <b>4</b></button>
+            <button type="button" data-mt="due" aria-pressed="false">Due <b>1</b></button>
+            <button type="button" data-mt="after" aria-pressed="false">After <b>2</b></button>
+          </div>
+          <article class="mshelf__sheet" aria-live="polite">
+            <div class="mshelf__info">
+              <p class="mshelf__chips"><span data-ms-c1>28 Feb</span><span data-ms-c2>In the post</span></p>
+              <h3 class="mshelf__name"><span data-ms-t>Renewal notice</span><span data-ms-s>It arrives fourteen days early, and goes in the pile.</span></h3>
+              <p class="mshelf__num"><b data-ms-n>14</b><small data-ms-u>days left</small></p>
+            </div>
+            <div class="mshelf__big" data-ms-big aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <div class="fort__run">
+          <div class="fort">
+            <h2 class="sr-only" id="problem-title">How a policy quietly lapses: the renewal notice arrives fourteen days early, the week buries it, the date passes with no reminder, and two days later the client asks if he is covered.</h2>
+
+            <div class="fort__top" aria-hidden="true">
+              <p class="fort__k">/02 How a policy quietly lapses</p>
+              <p class="fort__idx"><span>28 Feb</span>, <span>03 Mar</span>, <span>04 Mar</span>, <span>09 Mar</span>, <span>14 Mar</span>, <span>15 Mar</span>, <span class="is-on">16 Mar</span></p>
+              <p class="fort__k fort__k--r">KDA 314P · Comprehensive</p>
+            </div>
+
+            <!-- phones: the three phases of the fortnight, then the day as a date, big -->
+            <div class="fort__seg" role="group" aria-label="Jump to">
+              <button type="button" data-seg="0">Countdown</button>
+              <button type="button" data-seg="4">14 Mar</button>
+              <button type="button" data-seg="5">After<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+            </div>
+            <p class="fort__day" aria-hidden="true"><b data-fday>28 Feb</b><span><i></i><em data-fstate>14 days to go</em></span></p>
+
+            <ol class="fort__row">
+              <li class="tlt" style="--o: 0" data-cursor="28 Feb">
+                <p class="tlt__cap"><span class="tlt__n">01</span><span class="tlt__name">Renewal notice</span><span class="tlt__tag">[In the post]</span></p>
+                <div class="tlt__img"><div class="tls tls--env">
+                  <div class="slot" style="--x: 10; --y: 26; --r: -13; --w: 118">
+                    <i class="slot__sh"></i>
+                    <div class="pp pp--env">
+                      <p class="pe__from">Underwriting · renewals<br />P.O. Box 30000 · Nairobi</p>
+                      <p class="pe__win"><b>Renewal notice</b><span>Policy MV-0314 · KDA 314P</span></p>
+                      <p class="pe__mark">Please action</p>
+                    </div>
+                  </div>
+                </div></div>
+              </li>
+
+              <li class="tlt" style="--o: 0" data-cursor="03 Mar">
+                <p class="tlt__cap"><span class="tlt__n">02</span><span class="tlt__name">The Excel, v3</span><span class="tlt__tag">[Still open]</span></p>
+                <div class="tlt__img"><div class="tls tls--xls">
+                  <div class="slot" style="--x: -4; --y: 20; --r: 9; --w: 116">
+                    <i class="slot__sh"></i>
+                    <div class="pp pp--xls">
+                      <p class="px__bar"><b>X</b><span>book_FINAL_v3 (2).xlsx</span></p>
+                      <div class="px__grid">
+                        <p class="px__h"><span>Plate</span><span>Insurer</span><span>Expires</span></p>
+                        <p><span>KCB 228A</span><span>CIC</span><span>02/03</span></p>
+                        <p class="is-hl"><span>KDA 314P</span><span>Britam</span><span>14/03</span></p>
+                        <p><span>KBZ 019Q</span><span>APA</span><span>22/03</span></p>
+                        <p><span>KCY 551E</span><span>GA</span><span>??</span></p>
+                      </div>
+                      <i class="pp__stain"></i>
+                    </div>
+                  </div>
+                </div></div>
+              </li>
+
+              <li class="tlt" style="--o: 0" data-cursor="04 Mar">
+                <p class="tlt__cap"><span class="tlt__n">03</span><span class="tlt__name">Ksh 12,500</span><span class="tlt__tag">[Which policy?]</span></p>
+                <div class="tlt__img"><div class="tls tls--sms">
+                  <div class="slot" style="--x: 3; --y: 30; --r: -7; --w: 90">
+                    <i class="slot__sh"></i>
+                    <div class="pp pp--sms">
+                      <p class="ps__from"><i></i>MPESA</p>
+                      <p class="ps__msg">SFK3XQ7 Confirmed. Ksh12,500.00 received from 07•• ••• 552 on 4/3 at 10:41 AM.</p>
+                      <p class="ps__hand">which policy??</p>
+                    </div>
+                  </div>
+                </div></div>
+              </li>
+
+              <li class="tlt" style="--o: 0" data-cursor="09 Mar">
+                <p class="tlt__cap"><span class="tlt__n">04</span><span class="tlt__name">Claim form</span><span class="tlt__tag">[Urgent]</span></p>
+                <div class="tlt__img"><div class="tls tls--claim">
+                  <div class="slot" style="--x: 8; --y: -24; --r: -9; --w: 96">
+                    <i class="slot__sh"></i>
+                    <div class="pp pp--claim">
+                      <i class="pp__clip"></i>
+                      <p class="pf__h">Motor claim form</p>
+                      <p class="pf__s">Part A · the accident</p>
+                      <p class="pf__l"><span>Date</span><i></i></p>
+                      <p class="pf__l"><span>Place</span><i></i></p>
+                      <p class="pf__l"><span>Police OB no.</span><i></i></p>
+                      <p class="pf__x"><i></i>Third party <i class="on"></i>Injuries</p>
+                      <p class="pf__l"><span>Garage</span><i></i></p>
+                      <p class="pf__ft">Page 1 of 4</p>
+                      <p class="pf__hand">urgent!</p>
+                    </div>
+                  </div>
+                </div></div>
+              </li>
+
+              <li class="tlt" style="--o: 0" data-cursor="14 Mar">
+                <p class="tlt__cap"><span class="tlt__n">05</span><span class="tlt__name">Cover ends</span><span class="tlt__tag">[Midnight]</span></p>
+                <div class="tlt__img"><div class="tls tls--pdoc">
+                  <div class="slot slot--pdoc" style="--x: 8; --y: 22; --r: -5; --w: 104">
+                    <i class="slot__sh"></i>
+                    <article class="pdoc">
+                      <p class="pdoc__band"><b>Motor insurance · policy schedule</b><span>Nº MV-0314</span></p>
+                      <div class="pdoc__grid">
+                        <p><small>Insured vehicle</small><span><span class="plate">KDA 314P</span> Toyota Fielder · 2017</span><span class="pdoc__sub">Comprehensive · private use</span></p>
+                        <p><small>Renewal premium</small><b>KES 56,330</b></p>
+                      </div>
+                      <div class="pdoc__grid pdoc__grid--big">
+                        <p><small>Cover ends</small><b class="pdoc__date">14 Mar<svg class="pdoc__ring" viewBox="0 0 120 56" preserveAspectRatio="none"><path pathLength="1" d="M17 42C6 35 7 17 33 10C57 3 99 4 111 19C121 33 99 49 63 50C33 51 9 46 9 33C9 24 19 17 36 13" /></svg></b></p>
+                        <p class="pdoc__box"><small>Office stamp</small></p>
+                      </div>
+                      <p class="pdoc__fine">Renew before the date to stay covered. Cover ends at midnight.</p>
+                    </article>
+                  </div>
+                </div></div>
+              </li>
+
+              <li class="tlt" style="--o: 0" data-cursor="15 Mar">
+                <p class="tlt__cap"><span class="tlt__n">06</span><span class="tlt__name">The phone</span><span class="tlt__tag">[No reminder]</span></p>
+                <div class="tlt__img"><div class="tls tls--phone">
+                  <div class="tph">
+                    <p class="tph__d">Sunday, 15 March</p>
+                    <p class="tph__t">08:00</p>
+                    <p class="tph__none">No notifications</p>
+                  </div>
+                </div></div>
+              </li>
+
+              <li class="tlt is-on" style="--o: 1" data-cursor="16 Mar">
+                <p class="tlt__cap"><span class="tlt__n">07</span><span class="tlt__name">The client</span><span class="tlt__tag">[Two days late]</span></p>
+                <div class="tlt__img"><div class="tls tls--ping">
+                  <div class="slot slot--ping" style="--x: 0; --y: 40; --r: -4; --w: 94">
+                    <i class="slot__sh"></i>
+                    <div class="ping">
+                      <i class="ping__app"></i>
+                      <p class="ping__top"><b>KDA 314P · client</b><time>16 Mar, 08:12</time></p>
+                      <p class="ping__msg">Small bump at Westlands roundabout 😟 I'm covered, right?</p>
+                    </div>
+                  </div>
+                </div></div>
+              </li>
+            </ol>
+            <p class="fort__prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></p>
+
+            <div class="fort__foot">
+              <div class="fort__small"><span aria-hidden="true">(One policy, one fortnight)</span>
+                <span class="fort__ctl" role="group" aria-label="The fortnight, day by day">
+                  <button type="button" data-car="prev" aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                  <button type="button" data-car="play" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-pause" d="M9 5v14M15 5v14"/><path class="is-play" d="M8 5l11 7-11 7z"/></svg></button>
+                  <button type="button" data-car="next" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+                  <i class="fort__bar" aria-hidden="true"><i></i></i>
+                </span>
+                <span aria-hidden="true">Nairobi, <b class="fort__time">16 Mar, 08:12</b></span></div>
+              <p class="fort__big" aria-hidden="true">
+                <span class="tlb tlb--count"><span class="odo"><b><i>1</i><i>0</i></b></span><span class="odo"><b><i>4</i><i>3</i><i>2</i><i>1</i><i>0</i><i>9</i><i>8</i><i>7</i><i>6</i><i>5</i></b></span> days <em>to go</em></span>
+                <span class="tlb">Due <em>today</em></span>
+                <span class="tlb">Nothing <em>rang</em></span>
+                <span class="tlb">Lapsed <em>quietly</em></span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- desktop: the fortnight as a case file in four pages: before, due, after, and the same fortnight with
+             Lapse. Each page fills the screen, set like an editorial index: four facts along the top, the film
+             framed in a blurred copy of itself, the story beside it and the countdown under the story. The pages
+             pile up as you scroll. Swap a film by changing data-video (and data-poster, --bgimg) on its figure -->
+        <div class="cases">
+          <article class="case" id="case-1" data-units="days to go|days to go|days to go|days to go" aria-labelledby="case-1-t">
+            <div class="case__in">
+            <div class="cases__nav">
+              <h2 class="cases__title"><span class="case__i">/02</span>How a policy quietly lapses</h2>
+              <p class="cases__jump"><a href="#case-1">Before</a><a href="#case-2">Due</a><a href="#case-3">After</a><a href="#case-4">With Lapse</a></p>
+              <p>KDA 314P · Britam</p>
+              <p class="cases__r" data-page>01 / 04</p>
+            </div>
+            <header class="case__meta">
+              <h3 id="case-1-t"><span class="case__i">01</span>The renewal notice</h3>
+              <p>In the pile</p>
+              <p><time datetime="2026-02-28">28 Feb</time></p>
+              <p class="cases__r">09:40</p>
+            </header>
+            <div class="case__body">
+              <figure class="case__media" data-video="/media/case-1.webm" data-poster="/media/case-1.jpg" style="--bgimg: url('/media/case-1-bg.jpg')">
+                <span class="case__bg" aria-hidden="true"></span>
+                <span class="case__screen" aria-hidden="true"></span>
+              </figure>
+              <div class="case__side">
+                <p class="case__text">It arrives fourteen days early. Then the week happens: a spreadsheet nobody opens, Ksh 12,500 on M-Pesa with no name, another client’s claim. The notice ends up under all of it.</p>
+                <p class="case__ref">Excel v3 · M-Pesa SFK3XQ7 · claim form, page 1 of 4</p>
+                <p class="case__num"><span class="sr-only">Fourteen days to go, then five.</span><b class="case__roll" aria-hidden="true"><span><i>14</i><i>11</i><i>10</i><i>5</i></span></b> <span data-unit aria-hidden="true">days to go</span></p>
+              </div>
+            </div>
+            </div>
+            <i class="case__veil" aria-hidden="true"></i>
+          </article>
+          <div class="cases__gap" aria-hidden="true"></div>
+          <article class="case is-late" id="case-2" data-units="days to go|due today" aria-labelledby="case-2-t">
+            <div class="case__in">
+            <header class="case__meta">
+              <h3 id="case-2-t"><span class="case__i">02</span>Cover ends</h3>
+              <p>Midnight</p>
+              <p><time datetime="2026-03-14">14 Mar</time></p>
+              <p class="cases__r">23:59</p>
+            </header>
+            <div class="case__body">
+              <figure class="case__media" data-video="/media/case-2.webm" data-poster="/media/case-2.jpg" style="--bgimg: url('/media/case-2-bg.jpg')">
+                <span class="case__bg" aria-hidden="true"></span>
+                <span class="case__screen" aria-hidden="true"></span>
+              </figure>
+              <div class="case__side">
+                <p class="case__text">At midnight on the fourteenth the cover ends, without a sound. No reminder went out, so on Sunday nothing rings either.</p>
+                <p class="case__ref">Renewal premium KES 56,330 · unpaid</p>
+                <p class="case__num"><span class="sr-only">Due today.</span><b class="case__roll" aria-hidden="true"><span><i>5</i><i>0</i></span></b> <span data-unit aria-hidden="true">days to go</span></p>
+              </div>
+            </div>
+            </div>
+            <i class="case__veil" aria-hidden="true"></i>
+          </article>
+          <article class="case is-late" id="case-3" data-units="due today|day late|days late" aria-labelledby="case-3-t">
+            <div class="case__in">
+            <header class="case__meta">
+              <h3 id="case-3-t"><span class="case__i">03</span>The client</h3>
+              <p>Two days late</p>
+              <p><time datetime="2026-03-16">16 Mar</time></p>
+              <p class="cases__r">08:12</p>
+            </header>
+            <div class="case__body">
+              <figure class="case__media" data-video="/media/case-3.webm" data-poster="/media/case-3.jpg" style="--bgimg: url('/media/case-3-bg.jpg')">
+                <span class="case__bg" aria-hidden="true"></span>
+                <span class="case__screen" aria-hidden="true"></span>
+              </figure>
+              <div class="case__side">
+                <p class="case__text">“Small bump at Westlands roundabout. I’m covered, right?” Not since Saturday midnight.</p>
+                <p class="case__ref">WhatsApp · KDA 314P</p>
+                <p class="case__num"><span class="sr-only">Two days late.</span><b class="case__roll" aria-hidden="true"><span><i>0</i><i>1</i><i>2</i></span></b> <span data-unit aria-hidden="true">due today</span></p>
+              </div>
+            </div>
+            </div>
+            <i class="case__veil" aria-hidden="true"></i>
+          </article>
+          <article class="case case--lapse" id="case-4" aria-labelledby="case-4-t">
+            <div class="case__in">
+            <header class="case__meta">
+              <h3 id="case-4-t"><span class="case__i">04</span>Lapse rings first</h3>
+              <p>The same fortnight, with Lapse</p>
+              <p>28 Feb – 11 Mar</p>
+              <p class="cases__r">3 days early</p>
+            </header>
+            <div class="case__body">
+              <figure class="case__media" data-video="/media/case-4.webm" data-poster="/media/case-4.jpg" style="--bgimg: url('/media/case-4-bg.jpg')">
+                <span class="case__bg" aria-hidden="true"></span>
+                <span class="case__screen" aria-hidden="true"></span>
+              </figure>
+              <div class="case__side">
+                <p class="case__text">One reminder in her language, one reply, one payment matched on its own. The renewal lands three days early.</p>
+                <p class="case__ref">What you did: read one message, pressed send.<br />What didn’t happen: the call on the 16th.</p>
+                <p class="case__num case__num--lapse"><span class="sr-only">KES 5,604 commission, booked</span><b aria-hidden="true" data-odo>5,604</b> <span aria-hidden="true">KES booked</span></p>
+              </div>
+            </div>
+            </div>
+            <i class="case__veil" aria-hidden="true"></i>
+          </article>
+        </div>
+
+        <!-- the same fortnight, with Lapse: the updates arrive in order, and the last one opens into the renewal -->
+        <div class="fix">
+          <div class="fix__bar">
+            <span class="fix__me" aria-hidden="true">L<i></i></span>
+            <p class="fix__who"><small>Your desk</small><b>Grace · KDA 314P</b></p>
+            <button type="button" class="fix__read">Mark all read</button>
+          </div>
+          <header class="fix__head">
+            <p class="fix__k"><i class="fix__live" aria-hidden="true"></i><span data-fix-count>4 updates</span> · the same fortnight, with Lapse</p>
+            <h3 class="fix__t">Lapse <em>rings first<b>.</b></em></h3>
+            <p class="fix__sub">1 reminder, 1 reply, 1 payment. Then this. 🎉</p>
+          </header>
+          <p class="fix__side fix__side--l"><b>What you did</b><span class="fix__num">1<small>tap</small></span><span class="fix__cap">Read one message. Pressed send.</span></p>
+          <div class="fix__stage">
+            <ol class="fix__feed">
+              <li class="fix__n">
+                <span class="fix__time"><b>28 Feb</b>09:40</span>
+                <span class="fix__ic fix__ic--lapse" aria-hidden="true">L<i></i></span>
+                <span class="fix__txt"><b>Grace renews in 14 days</b><small>Reminder written, in her language. You press send.</small></span>
+                <i class="fix__dot" aria-hidden="true"></i>
+              </li>
+              <li class="fix__n">
+                <span class="fix__time"><b>28 Feb</b>09:50</span>
+                <span class="fix__ic fix__ic--chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 9 19z" /></svg></span>
+                <span class="fix__txt"><b>Grace: “YES 👍”</b><small>Moved to “said yes” on its own</small></span>
+                <i class="fix__dot" aria-hidden="true"></i>
+              </li>
+              <li class="fix__n">
+                <span class="fix__time"><b>11 Mar</b>10:12</span>
+                <span class="fix__ic fix__ic--pay" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M3 10h18M16 15h2" /></svg></span>
+                <span class="fix__txt"><b>KES 56,330 received</b><small>Matched to KDA 314P, not guessed</small></span>
+                <i class="fix__dot" aria-hidden="true"></i>
+              </li>
+              <li class="fix__grp" aria-hidden="true">Earlier</li>
+            </ol>
+            <article class="fix__win">
+              <header class="fix__wtop">
+                <span class="fix__ic fix__ic--ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+                <span class="fix__txt"><b>Renewed · KDA 314P</b><small>Britam · 11 Mar, 10:14</small></span>
+                <span class="fix__when">New</span>
+              </header>
+              <div class="fix__wbody">
+                <p class="fix__pill"><i aria-hidden="true"></i>Three days early</p>
+                <p class="fix__big">
+                  <span class="sr-only">KES 5,604 commission, booked</span>
+                  <span class="fix__cur" aria-hidden="true">KES</span>
+                  <span class="fix__odo" aria-hidden="true" data-odo>5,604</span>
+                  <span class="fix__unit" aria-hidden="true">commission<br />booked</span>
+                </p>
+                <p class="fix__wfoot"><span class="fix__av" aria-hidden="true">G</span>Grace is covered to 14 Mar 2027. Lapse will ring first again.</p>
+              </div>
+            </article>
+          </div>
+          <p class="fix__side fix__side--r"><b>What didn’t happen</b><span class="fix__num">0<small>calls</small></span><span class="fix__cap">The call on the 16th.</span></p>
+        </div>
+        <!-- phones: the same fortnight, with Lapse, as a wallet: the papers in the pocket, the money on the leather, the updates under it -->
+        <div class="mwal">
+          <header class="mwal__bar">
+            <span class="mwal__me" aria-hidden="true">L<i></i></span>
+            <p class="mwal__title"><b>Lapse rings first</b><small>The same fortnight, with Lapse</small></p>
+            <span class="mwal__bell" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0" /></svg><i></i></span>
+          </header>
+          <div class="mwal__wallet">
+            <i class="mwal__back" aria-hidden="true"></i>
+            <div class="mwal__cards" aria-hidden="true">
+              <span class="mwal__card mwal__card--1"><b>Certificate of insurance</b><i>KDA 314P</i></span>
+              <span class="mwal__card mwal__card--2"><b>M-PESA</b><i>KES 56,330</i></span>
+              <span class="mwal__card mwal__card--3"><b>Britam</b><i>Renewed</i></span>
+            </div>
+            <svg class="mwal__leather" viewBox="0 0 350 172" aria-hidden="true">
+              <defs>
+                <linearGradient id="mwl-fill" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#8d5737" /><stop offset="0.55" stop-color="#6b3d22" /><stop offset="1" stop-color="#4b2915" /></linearGradient>
+                <radialGradient id="mwl-light" cx="0.22" cy="0.1" r="0.9"><stop offset="0" stop-color="#fff" stop-opacity="0.2" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
+                <filter id="mwl-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="7" /><feColorMatrix values="0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 0 0.02  0 0 0 0.7 0" /><feComposite in2="SourceGraphic" operator="in" /></filter>
+                <clipPath id="mwl-shape"><path d="M0 26Q0 6 20 6C108 6 118 44 175 44C232 44 242 6 330 6Q350 6 350 26V150Q350 172 328 172H22Q0 172 0 150Z" /></clipPath>
+              </defs>
+              <path d="M0 26Q0 6 20 6C108 6 118 44 175 44C232 44 242 6 330 6Q350 6 350 26V150Q350 172 328 172H22Q0 172 0 150Z" fill="url(#mwl-fill)" />
+              <g clip-path="url(#mwl-shape)"><rect width="350" height="172" fill="#000" filter="url(#mwl-grain)" opacity="0.55" /><rect width="350" height="172" fill="url(#mwl-light)" /></g>
+              <path d="M10 29Q10 15 24 15C108 15 120 53 175 53C230 53 242 15 326 15Q340 15 340 29V148Q340 162 326 162H24Q10 162 10 148Z" fill="none" stroke="#dcb68c" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="5 4" />
+              <path d="M2 24Q2 8 20 8C108 8 118 46 175 46C232 46 242 8 330 8Q348 8 348 24" fill="none" stroke="#fff" stroke-opacity="0.16" stroke-width="1.5" />
+            </svg>
+            <p class="mwal__bal"><small>Commission booked</small><b><span data-wal>KES 5,604</span></b></p>
+            <button type="button" class="mwal__eye" aria-pressed="false" aria-label="Hide the amount"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg></button>
+          </div>
+          <h3 class="mwal__h">Updates</h3>
+          <p class="mwal__m">March</p>
+          <ul class="mwal__list">
+            <li>
+              <span class="mwal__lg mwal__lg--ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+              <span class="mwal__tx"><b>Renewed · KDA 314P</b><small>10:14 · 11 Mar · 3 days early</small></span>
+              <span class="mwal__am"><b class="is-plus">+ KES 5,604</b><small>Commission</small></span>
+            </li>
+            <li>
+              <span class="mwal__lg mwal__lg--pay" aria-hidden="true">M</span>
+              <span class="mwal__tx"><b>Premium received</b><small>10:12 · 11 Mar · matched</small></span>
+              <span class="mwal__am"><b>+ KES 56,330</b><small>M-Pesa</small></span>
+            </li>
+          </ul>
+          <p class="mwal__m">February</p>
+          <ul class="mwal__list">
+            <li>
+              <span class="mwal__lg mwal__lg--chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 9 19z" /></svg></span>
+              <span class="mwal__tx"><b>Grace replied “YES 👍”</b><small>09:50 · 28 Feb · ten minutes later</small></span>
+              <span class="mwal__am"><b>Said yes</b><small>Reply</small></span>
+            </li>
+            <li>
+              <span class="mwal__lg mwal__lg--lapse" aria-hidden="true">L</span>
+              <span class="mwal__tx"><b>Reminder sent</b><small>09:40 · 28 Feb · in Kiswahili</small></span>
+              <span class="mwal__am"><b>Sent</b><small>WhatsApp</small></span>
+            </li>
+          </ul>
+          <p class="mwal__foot">One message, pressed send once. Nobody had to call on the 16th.</p>
+        </div>
+      </section>
+
+      <!-- ═══ 5. MORNING: the day, laid out like an archive edition ═══ -->
+      <section class="morning" aria-labelledby="morning-title">
+        <div class="morning__pin">
+          <div class="arch">
+            <p class="arch__bar"><span>Lapse / AM</span><span>Edition 06:00 (Morning list) — read from 612 policies</span><span data-arch-date>Today</span></p>
+            <header class="arch__head">
+              <p class="arch__col"><b>Brian Otieno</b><span>Education plan</span></p>
+              <p class="arch__col"><b>Njeri Mwangi</b><span>Certificate</span></p>
+              <p class="arch__col"><b>Achieng Odhiambo</b><span>Valuation</span></p>
+              <h2 class="arch__title" id="morning-title">The morning list <span>(06:00)</span></h2>
+              <p class="arch__col"><b>Baraka Hardware</b><span>WIBA payroll</span></p>
+              <p class="arch__col"><b>ICEA LION</b><span>Commission</span></p>
+            </header>
+            <ol class="arch__row">
+              <li class="art art--life">
+                <p class="art__cap">Old Mutual — grace ends in 3 days</p>
+                <div class="art__img"><span class="art__k">Call Brian</span><b class="art__big">3</b><span class="art__s">days of grace left</span><span class="art__dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="miss"></i><i></i><i></i></span></div>
+                <span class="art__stamp">Done</span>
+              </li>
+              <li class="art art--cert">
+                <div class="art__img"><span class="art__k">Certificate of insurance</span><span class="plate">KDB 660T</span><span class="art__s">Renewed Saturday · issue it today</span><i class="art__seal">OM</i></div>
+                <p class="art__cap">Njeri Mwangi — issue the certificate</p>
+                <span class="art__stamp">Done</span>
+              </li>
+              <li class="art art--val">
+                <p class="art__cap">CIC — renews in 12 days, last valued 11 months ago</p>
+                <div class="art__img">
+                  <span class="art__k">Book a valuation · KDJ 221B</span>
+                  <svg viewBox="0 0 220 90" aria-hidden="true"><path d="M18 64h184M30 64V50l18-22c3-4 7-6 12-6h70c6 0 11 2 15 6l22 22 24 6v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="66" r="12" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="164" cy="66" r="12" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+                  <b class="art__big">11<small>mo</small></b>
+                  <span class="art__s">since the last valuation</span>
+                </div>
+                <span class="art__stamp">Done</span>
+              </li>
+              <li class="art art--wiba">
+                <div class="art__img"><span class="art__k">Ask for the payroll</span><span class="art__staff"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="art__mid">KES 8.4M</b><span class="art__s">14 staff · declared earnings</span></div>
+                <p class="art__cap">Baraka Hardware — WIBA renews on payroll</p>
+                <span class="art__stamp">Done</span>
+              </li>
+              <li class="art art--comm">
+                <p class="art__cap">ICEA LION — 2 commissions unpaid</p>
+                <div class="art__img"><span class="art__k">Chase</span><b class="art__mid">KES 29,800</b><span class="art__bars"><i style="--h: 40%"></i><i style="--h: 65%"></i><i style="--h: 100%"></i></span><span class="art__s">The oldest has waited 95 days</span></div>
+                <span class="art__stamp">Done</span>
+              </li>
+            </ol>
+            <p class="arch__giant" aria-hidden="true"><span class="arch__fit">Your day<sup>®</sup><b data-arch-n>00</b>—05</span></p>
+            <p class="arch__bar arch__bar--ft"><span>Wake up to a list, not a panic.</span><span data-arch-status>5 things before chai</span><a href="/dashboard.html?start">Try it free →</a></p>
+          </div>
+        </div>
+        <!-- phones: the morning as a timeline you can read with one thumb -->
+        <div class="mday">
+          <p class="mday__k"><i aria-hidden="true"></i><span data-md-date>This morning</span> · 06:00</p>
+          <h2 class="mday__t">5 things<br />before chai.</h2>
+          <p class="mday__sub">Lapse read all 612 policies before you woke up, and lined up the morning.</p>
+          <div class="mday__tabs" role="group" aria-label="Show">
+            <button type="button" class="mday__tab is-on" data-md="next" aria-pressed="true">Up next <b data-md-n="next">(5)</b></button>
+            <button type="button" class="mday__tab" data-md="done" aria-pressed="false">Done <b data-md-n="done">(0)</b></button>
+          </div>
+          <ol class="mday__list">
+            <li class="mday__i">
+              <time>6:30<small>AM</small></time>
+              <div class="mday__card">
+                <p class="mday__when">6:30 – 6:45 AM · Old Mutual</p>
+                <h3>Call about the education plan</h3>
+                <p class="mday__who"><span class="mday__av">BO</span><span><b>Brian Otieno</b><small>Grace period ends in 3 days</small></span></p>
+                <span class="mday__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></svg><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+              </div>
+            </li>
+            <li class="mday__i">
+              <time>8:00<small>AM</small></time>
+              <div class="mday__card">
+                <p class="mday__when">8:00 – 8:15 AM · Old Mutual</p>
+                <h3>Issue the motor certificate</h3>
+                <p class="mday__who"><span class="mday__av">NM</span><span><b>Njeri Mwangi</b><small>KDB 660T · renewed Saturday</small></span></p>
+                <span class="mday__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></svg><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+              </div>
+            </li>
+            <li class="mday__i">
+              <time>9:30<small>AM</small></time>
+              <div class="mday__card">
+                <p class="mday__when">9:30 – 10:00 AM · CIC</p>
+                <h3>Book a valuation before renewing</h3>
+                <p class="mday__who"><span class="mday__av">AO</span><span><b>Achieng Odhiambo</b><small>KDJ 221B · valued 11 months ago</small></span></p>
+                <span class="mday__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></svg><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+              </div>
+            </li>
+            <li class="mday__i">
+              <time>11:00<small>AM</small></time>
+              <div class="mday__card">
+                <p class="mday__when">11:00 – 11:15 AM · CIC</p>
+                <h3>Ask for this year’s payroll</h3>
+                <p class="mday__who"><span class="mday__av">BH</span><span><b>Baraka Hardware</b><small>WIBA · 14 staff · KES 8.4M</small></span></p>
+                <span class="mday__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></svg><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+              </div>
+            </li>
+            <li class="mday__i">
+              <time>2:00<small>PM</small></time>
+              <div class="mday__card">
+                <p class="mday__when">2:00 – 2:30 PM · ICEA LION</p>
+                <h3>Chase KES 29,800 in commission</h3>
+                <p class="mday__who"><span class="mday__av">IL</span><span><b>ICEA LION</b><small>2 unpaid · the oldest 95 days</small></span></p>
+                <span class="mday__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></svg><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+              </div>
+            </li>
+          </ol>
+          <p class="mday__foot"><span>Wake up to a list, not a panic.</span><a href="/dashboard.html?start">Try it free →</a></p>
+        </div>
+      </section>
+
+      <!-- ═══ 6. INSURERS: names roll past ═══ -->
+      <section class="insurers round-top" aria-labelledby="ins-title">
+        <header class="ins__head">
+          <div>
+            <p class="idx" aria-hidden="true">/06</p>
+            <h2 id="ins-title" class="h2">Every insurer, <em>one book.</em></h2>
+          </div>
+          <p class="ins__lede">Most agents place business with four or five insurers, each with its own rates, portal and statement. Lapse keeps them side by side, so one client file holds them all.</p>
+        </header>
+        <div class="marquee marquee--big" data-marquee data-speed="0.5">
+          <div class="marquee__track"><div class="marquee__group"><span>Britam</span><i>✦</i><span><em>CIC</em></span><i>✦</i><span>Jubilee Allianz</span><i>✦</i><span><em>APA</em></span><i>✦</i><span>ICEA LION</span><i>✦</i><span><em>Old Mutual</em></span><i>✦</i></div></div>
+        </div>
+        <div class="marquee marquee--big marquee--rev" data-marquee data-speed="0.42" data-dir="-1">
+          <div class="marquee__track"><div class="marquee__group"><span><em>Madison</em></span><i>✦</i><span>Sanlam Allianz</span><i>✦</i><span><em>AAR</em></span><i>✦</i><span>Jubilee Health</span><i>✦</i><span><em>GA</em></span><i>✦</i><span>Heritage</span><i>✦</i></div></div>
+        </div>
+        <ul class="ins__facts">
+          <li><b>12</b><span>insurers set up on day one, with sample rates you swap for your own</span></li>
+          <li><b>1</b><span>form for a motor quote: every insurer's price, add-ons and levies side by side</span></li>
+          <li><b>0</b><span>statements ticked by hand: drop in the PDF and Lapse marks what's been paid</span></li>
+        </ul>
+        <p class="insurers__note"><small>Lapse is independent and isn't affiliated with any insurer.</small></p>
+      </section>
+
+      <!-- ═══ 7. LANGUAGE: a poster. The phone stands on the two greetings ═══ -->
+      <section class="lang" id="lang" aria-labelledby="lang-title">
+        <div class="lang__pin">
+          <div class="lang__left">
+            <div class="lang__pills" role="tablist" aria-label="Language">
+              <button type="button" class="lpill is-on" data-l="sw">Kiswahili</button>
+              <button type="button" class="lpill" data-l="en">English</button>
+            </div>
+            <div class="lang__spec">
+              <span class="lang__n">/01</span>
+              <p>Drafted in English<br />or Kiswahili,<br />in your voice</p>
+            </div>
+            <div class="lang__spec">
+              <span class="lang__n">/02</span>
+              <p class="lang__big">You read it.<br />You send it.</p>
+              <p class="lang__row"><span>Tweak</span><span>Copy</span><span>Send</span></p>
+            </div>
+          </div>
+          <div class="lang__right">
+            <h2 class="lang__title" id="lang-title">Habari Grace.<br />Or hi, if she<br />prefers.</h2>
+            <div class="lang__spec">
+              <p class="lang__k">Every message carries</p>
+              <ul data-inlist><li>Client's name</li><li>Policy &amp; plate</li><li>Expiry date</li><li>Renewal premium</li><li>A reply: YES or CALL</li></ul>
+            </div>
+            <div class="lang__spec">
+              <p class="lang__k">WhatsApp<br />SMS · Email</p>
+            </div>
+          </div>
+
+          <p class="lang__giant" aria-hidden="true"><span class="lang__w lang__w--l">Habari</span><span class="lang__w lang__w--r">Hi.</span></p>
+
+          <div class="phone">
+            <div class="phone__screen">
+              <div class="phone__ui">
+                <p class="phone__status" aria-hidden="true"><b>9:41</b><i class="phone__island"></i><span><i></i><i></i><i></i></span></p>
+                <div class="phone__top"><span class="avatar">G</span><span><b>Grace</b><small>online</small></span><span class="phone__lang" data-plang>SW</span></div>
+                <div class="phone__chat">
+                  <p class="day">Today</p>
+                  <div class="pcard">
+                    <span class="pcard__in">
+                      <span class="pcard__top"><b>Britam</b><small>Motor</small></span>
+                      <span class="pcard__plate">KDA 314P</span>
+                      <span class="pcard__ft"><span data-pexp>Expires</span><b data-pamt>KES 0</b></span>
+                      <i class="pcard__shine" aria-hidden="true"></i>
+                    </span>
+                  </div>
+                  <p class="typing" aria-hidden="true"><span>Lapse is drafting</span><i></i><i></i><i></i></p>
+                  <p class="bubble bubble--out" data-bubble></p>
+                  <p class="bubble bubble--in" data-reply></p>
+                </div>
+                <p class="phone__bar" aria-hidden="true"><span>Tweak</span><span>Copy</span><b>Send<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg></b></p>
+              </div>
+
+            </div>
+          </div>
+
+          <p class="lang__foot">Every reminder comes with the right policy, date and amount.<br />Lapse never messages a client behind your back.</p>
+        </div>
+      </section>
+
+      <!-- ═══ 8. HOW: giant words, three steps ═══ -->
+      <section class="how round-top" aria-labelledby="how-title">
+        <div class="how__bg" aria-hidden="true">
+          <div class="how__row">Import your book</div>
+          <div class="how__row">Add your insurers</div>
+          <div class="how__row">Set your rates</div>
+          <div class="how__row">Let it <span class="how__o">remind</span></div>
+          <div class="how__row">Close renewals</div>
+          <div class="how__row">Get paid</div>
+          <div class="how__row">(Every single year)</div>
+          <div class="how__row">Repeat</div>
+        </div>
+        <div class="how__fg">
+          <h2 class="how__title" id="how-title"><span>Your desk,</span> <span>set up in</span> <span><em>an afternoon.</em></span></h2>
+          <ol class="how__steps">
+            <li data-reveal><span>01</span><h3>Bring your book</h3><p>Drop in a spreadsheet or add clients as you go. Lapse tidies the dates and spots what's missing.</p></li>
+            <li data-reveal style="--d: 0.1s"><span>02</span><h3>Add your insurers</h3><p>Switch on the insurers you place with and put in their rates and your commission for each class.</p></li>
+            <li data-reveal style="--d: 0.2s"><span>03</span><h3>Open it every morning</h3><p>That's it. The helper does the remembering; you do the selling and the relationships.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ═══ 9. PRICING: three policy schedules, and the maths that sells them ═══ -->
+      <section class="pricing round-top" id="pricing" aria-labelledby="pricing-title">
+        <header class="pricing__head">
+          <div>
+            <p class="idx" data-reveal aria-hidden="true">/06</p>
+            <h2 class="h2" id="pricing-title" data-split>Pays for itself with <em>one saved renewal.</em></h2>
+          </div>
+          <div class="roi" data-reveal>
+            <p class="roi__k">Do the maths</p>
+            <label class="roi__q" for="roi-n"><span>Renewals Lapse saves you a month</span><output id="roi-out" for="roi-n">2</output></label>
+            <input class="roi__range" id="roi-n" type="range" min="1" max="10" step="1" value="2" />
+            <div class="roi__bars" aria-hidden="true"><i class="roi__gain"></i><i class="roi__cost"></i></div>
+            <dl class="roi__sums">
+              <div><dt>Commission you'd have lost</dt><dd data-roi="gain">KES 0</dd></div>
+              <div><dt data-roi-plan>Lapse Solo</dt><dd data-roi="cost">KES 1,500</dd></div>
+            </dl>
+            <p class="roi__net"><span>You keep</span><b data-roi="net">KES 0</b><small>more, every month</small></p>
+          </div>
+        </header>
+
+        <div class="ptabs" role="group" aria-label="Plan">
+          <button type="button" class="is-on" aria-pressed="true" data-plan="0">Solo</button>
+          <button type="button" aria-pressed="false" data-plan="1">Agency</button>
+          <button type="button" aria-pressed="false" data-plan="2">Brokerage</button>
+        </div>
+        <div class="bill" role="radiogroup" aria-label="Billing">
+          <button type="button" class="bill__b is-on" role="radio" aria-checked="true" data-bill="m">Monthly <span class="bill__p" data-bp="m"></span></button>
+          <button type="button" class="bill__b" role="radio" aria-checked="false" data-bill="y">Yearly <small>2 months free</small> <span class="bill__p" data-bp="y"></span></button>
+        </div>
+
+        <div class="scheds">
+          <article class="sched" data-reveal>
+            <p class="sched__top"><span>Policy schedule</span><span>Nº LPS-0001</span></p>
+            <dl class="sched__rows">
+              <div><dt>Insured</dt><dd>Independent agents</dd></div>
+              <div class="sched__plan"><dt>Plan</dt><dd>Solo</dd></div>
+              <div class="sched__prem"><dt>Premium</dt><dd><b data-price="1500">KES 1,500</b><span data-per>a month</span></dd></div>
+              <div class="sched__cover"><dt>Cover</dt><dd><ul><li>Up to 600 policies</li><li>Every class, every insurer</li><li>English &amp; Kiswahili reminders</li><li>Motor quote comparison</li></ul></dd></div>
+              <div><dt>Excess</dt><dd>None</dd></div>
+              <div><dt>Period</dt><dd data-period>Monthly · cancel any time</dd></div>
+            </dl>
+            <div class="sched__stub">
+              <a href="/dashboard.html?start" class="btn btn--ink" data-magnetic><span class="roll"><span>Start free</span><span>Start free</span></span></a>
+              <span class="sched__sig">Underwritten by <b>Lapse</b></span>
+            </div>
+          </article>
+
+          <article class="sched sched--hot" data-reveal style="--d: 0.1s">
+            <span class="sched__stamp" aria-hidden="true">Most agencies</span>
+            <p class="sched__top"><span>Policy schedule</span><span>Nº LPS-0002</span></p>
+            <dl class="sched__rows">
+              <div><dt>Insured</dt><dd>Agencies up to 10 agents</dd></div>
+              <div class="sched__plan"><dt>Plan</dt><dd>Agency</dd></div>
+              <div class="sched__prem"><dt>Premium</dt><dd><b data-price="4500">KES 4,500</b><span data-per>a month</span></dd></div>
+              <div class="sched__cover"><dt>Cover</dt><dd><ul><li>Unlimited policies</li><li>A shared book and hand-offs</li><li>Commission tracked per agent</li><li>Backups and exports</li></ul></dd></div>
+              <div><dt>Excess</dt><dd>None</dd></div>
+              <div><dt>Period</dt><dd data-period>Monthly · cancel any time</dd></div>
+            </dl>
+            <div class="sched__stub">
+              <a href="/dashboard.html?start" class="btn btn--light" data-magnetic><span class="roll"><span>Start free</span><span>Start free</span></span></a>
+              <span class="sched__sig">Underwritten by <b>Lapse</b></span>
+            </div>
+          </article>
+
+          <article class="sched" data-reveal style="--d: 0.2s">
+            <p class="sched__top"><span>Policy schedule</span><span>Nº LPS-0003</span></p>
+            <dl class="sched__rows">
+              <div><dt>Insured</dt><dd>Brokers &amp; bancassurance</dd></div>
+              <div class="sched__plan"><dt>Plan</dt><dd>Brokerage</dd></div>
+              <div class="sched__prem"><dt>Premium</dt><dd><b>Quoted for you</b></dd></div>
+              <div class="sched__cover"><dt>Cover</dt><dd><ul><li>Teams and branches</li><li>Insurer rate tables, kept for you</li><li>Audit log and data residency</li><li>Onboarding support</li></ul></dd></div>
+              <div><dt>Excess</dt><dd>None</dd></div>
+              <div><dt>Period</dt><dd>Annual, by agreement</dd></div>
+            </dl>
+            <div class="sched__stub">
+              <a href="#demo" class="btn btn--ghost" data-magnetic><span class="roll"><span>Talk to us</span><span>Talk to us</span></span></a>
+              <span class="sched__sig">Underwritten by <b>Lapse</b></span>
+            </div>
+          </article>
+        </div>
+        <p class="pcta"><a href="/dashboard.html?start" class="pcta__a">Start free</a></p>
+        <p class="fine" data-reveal>Prices in Kenya shillings. Start free, and choose a plan when your book is in. The commission figure is an average of the sample motor quotes above.</p>
+      </section>
+
+      <!-- ═══ 10. THE CLOSING SHELF: short volumes on what Lapse does; the last one opens your desk ═══ -->
+      <section class="cta" id="demo" aria-labelledby="cta-title">
+        <header class="lib__head">
+          <p class="idx" data-reveal aria-hidden="true">/07</p>
+          <h2 class="lib__title" id="cta-title" data-split>Never let a policy <em>lapse.</em></h2>
+          <div class="lib__side" data-reveal>
+            <p>Ten short volumes on what Lapse does for your book, from the 06:00 list to the commission you're owed. Pull one off the shelf. The last one opens your desk.</p>
+            <div class="lib__acts">
+              <a href="/dashboard.html?start" class="btn btn--ink" data-magnetic data-cursor="Start"><span class="roll"><span>Start free</span><span>Start free</span></span><span class="btn__icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a>
+              <button type="button" class="btn btn--ghost" data-demo><span class="roll"><span>Book a demo</span><span>Book a demo</span></span></button>
+            </div>
+          </div>
+        </header>
+        <ol class="library" aria-label="The Lapse volumes">
+          <li class="vol vol--band" style="--c:#c9862b;--sp:#fbf6ea;--w:60px;--hf:0.97">
+            <button type="button" class="vol__spine" aria-expanded="false" aria-controls="vol-01" aria-label="Volume 1: The Morning List">
+              <span class="vol__no">01</span><span class="vol__t">The Morning List</span><span class="vol__by">Lapse</span>
+            </button>
+            <div class="vol__book" id="vol-01">
+              <div class="vol__cover">
+                <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="300" height="400" fill="#c9862b" />
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 01</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
+                  <text x="150" y="132" font-size="70" font-weight="800" fill="#fbf6ea" text-anchor="middle" letter-spacing="-3" opacity="1">06:00</text>
+<line x1="67.3" y1="231.9" x2="50.4" y2="225.7" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
+<line x1="86.0" y1="201.6" x2="72.9" y2="189.3" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
+<line x1="115.1" y1="181.2" x2="107.9" y2="164.7" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
+<line x1="149.8" y1="174.0" x2="149.8" y2="156.0" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
+<line x1="184.7" y1="181.1" x2="191.8" y2="164.6" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
+<line x1="213.8" y1="201.4" x2="226.9" y2="189.0" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
+<line x1="232.6" y1="231.6" x2="249.5" y2="225.4" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
+<path d="M76 262 A74 74 0 0 1 224 262 Z" fill="#ffe2a0" />
+<line x1="24" y1="262" x2="276" y2="262" stroke="#fbf6ea" stroke-width="2.5" />
+<line x1="60" y1="280" x2="240" y2="280" stroke="#fbf6ea" stroke-width="1.5" opacity=".5" />
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">The Morning</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">List</text>
+                </svg>
+              </div>
+              <div class="vol__info">
+                  <p class="vol__k">Vol. 01 · Lapse Press</p>
+                  <h3>The Morning List</h3>
+                  <p>Before you've had chai, Lapse has read every policy in your book and lined up the day: what's urgent, what can wait, and what each call is worth.</p>
+                  <dl><div><dt>Ready by</dt><dd>06:00</dd></div><div><dt>Reads</dt><dd>Every policy</dd></div><div><dt>Saves</dt><dd>About 40 min a day</dd></div></dl>
+                </div>
+            </div>
+          </li>
+          <li class="vol " style="--c:#efe5d3;--sp:#141414;--w:54px;--hf:0.9">
+            <button type="button" class="vol__spine" aria-expanded="false" aria-controls="vol-02" aria-label="Volume 2: Renewals Before They Slip">
+              <span class="vol__no">02</span><span class="vol__t">Renewals, On Time</span><span class="vol__by">Lapse</span>
+            </button>
+            <div class="vol__book" id="vol-02">
+              <div class="vol__cover">
+                <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="300" height="400" fill="#efe5d3" />
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#141414" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 02</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#141414" stroke-opacity=".35" />
+                  <text class="m" x="42" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">M</text>
+<text class="m" x="78" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">T</text>
+<text class="m" x="114" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">W</text>
+<text class="m" x="150" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">T</text>
+<text class="m" x="186" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">F</text>
+<text class="m" x="222" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">S</text>
+<text class="m" x="258" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">S</text>
+<rect x="27" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="63" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="99" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="135" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="171" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="207" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="243" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="27" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="63" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="99" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="135" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="171" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="207" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="243" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="27" y="168" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="63" y="168" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="99" y="168" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="135" y="168" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="171" y="168" width="30" height="30" rx="5" fill="#ee4423" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="207" y="168" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="243" y="168" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="27" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="63" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="99" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="135" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="171" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="207" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="243" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="27" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="63" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="99" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="135" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="171" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="207" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<rect x="243" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
+<ellipse cx="186" cy="183" rx="27" ry="23" fill="none" stroke="#ee4423" stroke-width="2.4" transform="rotate(-8 186 183)" />
+<text class="m" x="24" y="300" font-size="12" font-weight="700" fill="#ee4423" text-anchor="start" letter-spacing="1" opacity="1">RENEWS IN 7 DAYS</text>
+                  <text x="24" y="312" font-size="28" font-weight="800" fill="#141414" text-anchor="start" letter-spacing="-1" opacity="1">Renewals</text><text x="24" y="342" font-size="28" font-weight="800" fill="#141414" text-anchor="start" letter-spacing="-1" opacity="1">Before They</text><text x="24" y="372" font-size="28" font-weight="800" fill="#141414" text-anchor="start" letter-spacing="-1" opacity="1">Slip</text>
+                </svg>
+              </div>
+              <div class="vol__info">
+                  <p class="vol__k">Vol. 02 · Lapse Press</p>
+                  <h3>Renewals Before They Slip</h3>
+                  <p>Reminders at 30, 14, 7 and 3 days, in the right order. Life and medical grace periods are counted too, so a missed premium is caught inside the window, not after it.</p>
+                  <dl><div><dt>Warns at</dt><dd>30 · 14 · 7 · 3 days</dd></div><div><dt>Grace periods</dt><dd>Life & medical</dd></div><div><dt>Missed renewals</dt><dd>None. That's the point.</dd></div></dl>
+                </div>
+            </div>
+          </li>
+          <li class="vol vol--block" style="--c:#3567a6;--sp:#fbf6ea;--w:50px;--hf:1.0">
+            <button type="button" class="vol__spine" aria-expanded="false" aria-controls="vol-03" aria-label="Volume 3: Valuations On Time">
+              <span class="vol__no">03</span><span class="vol__t">Valuations On Time</span><span class="vol__by">Lapse</span>
+            </button>
+            <div class="vol__book" id="vol-03">
+              <div class="vol__cover">
+                <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="300" height="400" fill="#3567a6" />
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 03</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
+                  <text x="24" y="124" font-size="58" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-2" opacity="1">13 MO</text>
+<text class="m" x="24" y="148" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.75">SINCE THE LAST VALUATION</text>
+<g transform="translate(24 176) scale(1.15)" fill="none" stroke="#fbf6ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 64h184M30 64V50l18-22c3-4 7-6 12-6h70c6 0 11 2 15 6l22 22 24 6v8" /><circle cx="62" cy="66" r="12" fill="#3567a6" /><circle cx="164" cy="66" r="12" fill="#3567a6" /></g>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Valuations</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">On Time</text>
+                </svg>
+              </div>
+              <div class="vol__info">
+                  <p class="vol__k">Vol. 03 · Lapse Press</p>
+                  <h3>Valuations On Time</h3>
+                  <p>Comprehensive motor needs a fresh valuation. Lapse books it a fortnight before the renewal, so the sum insured is right before a claim, not after.</p>
+                  <dl><div><dt>Books it</dt><dd>14 days ahead</dd></div><div><dt>Flags</dt><dd>Values over 12 months old</dd></div><div><dt>Covers</dt><dd>Private, PSV, taxi, boda</dd></div></dl>
+                </div>
+            </div>
+          </li>
+          <li class="vol " style="--c:#2a817c;--sp:#fbf6ea;--w:64px;--hf:0.93">
+            <button type="button" class="vol__spine" aria-expanded="false" aria-controls="vol-04" aria-label="Volume 4: Five Insurers, One Quote">
+              <span class="vol__no">04</span><span class="vol__t">Five Insurers, One Quote</span><span class="vol__by">Lapse</span>
+            </button>
+            <div class="vol__book" id="vol-04">
+              <div class="vol__cover">
+                <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="300" height="400" fill="#2a817c" />
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 04</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
+                  <rect x="24" y="92" width="252" height="26" rx="4" fill="none" stroke="#fbf6ea" stroke-opacity="0.55" stroke-width="1.6" />
+<text class="m" x="34" y="109" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="1">BRITAM</text>
+<rect x="24" y="134" width="222" height="26" rx="4" fill="none" stroke="#fbf6ea" stroke-opacity="0.55" stroke-width="1.6" />
+<text class="m" x="34" y="151" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="1">ICEA</text>
+<rect x="24" y="176" width="238" height="26" rx="4" fill="none" stroke="#fbf6ea" stroke-opacity="0.55" stroke-width="1.6" />
+<text class="m" x="34" y="193" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="1">JUBILEE</text>
+<rect x="24" y="218" width="198" height="26" rx="4" fill="none" stroke="#fbf6ea" stroke-opacity="0.55" stroke-width="1.6" />
+<text class="m" x="34" y="235" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="1">CIC</text>
+<rect x="24" y="260" width="160" height="26" rx="4" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<text class="m" x="34" y="277" font-size="11" font-weight="700" fill="#2a817c" text-anchor="start" letter-spacing="1" opacity="1">APA</text>
+<text class="m" x="194" y="277" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="1">BEST PRICE</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Five Insurers,</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">One Quote</text>
+                </svg>
+              </div>
+              <div class="vol__info">
+                  <p class="vol__k">Vol. 04 · Lapse Press</p>
+                  <h3>Five Insurers, One Quote</h3>
+                  <p>Put the car in once. See the price from every insurer you place with, add-ons and levies included, and the commission you'd earn on each.</p>
+                  <dl><div><dt>Levies</dt><dd>Training, PHCF, stamp duty</dd></div><div><dt>Add-ons</dt><dd>Excess protector, PVT</dd></div><div><dt>Rates</dt><dd>Yours to set</dd></div></dl>
+                </div>
+            </div>
+          </li>
+          <li class="vol vol--band" style="--c:#b5487a;--sp:#fbf6ea;--w:52px;--hf:0.86">
+            <button type="button" class="vol__spine" aria-expanded="false" aria-controls="vol-05" aria-label="Volume 5: Habari, In Your Voice">
+              <span class="vol__no">05</span><span class="vol__t">Habari, In Your Voice</span><span class="vol__by">Lapse</span>
+            </button>
+            <div class="vol__book" id="vol-05">
+              <div class="vol__cover">
+                <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="300" height="400" fill="#b5487a" />
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 05</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
+                  <rect x="24" y="96" width="196" height="74" rx="24" fill="#fbf6ea" /><path d="M48 166 L40 188 L70 168 Z" fill="#fbf6ea" />
+<text x="46" y="145" font-size="36" font-weight="800" fill="#5a1f3b" text-anchor="start" letter-spacing="-1.5" opacity="1">Habari</text>
+<rect x="86" y="200" width="190" height="74" rx="24" fill="#5a1f3b" /><path d="M252 270 L262 292 L232 272 Z" fill="#5a1f3b" />
+<text x="112" y="249" font-size="36" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1.5" opacity="1">Hi.</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Habari, In</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Your Voice</text>
+                </svg>
+              </div>
+              <div class="vol__info">
+                  <p class="vol__k">Vol. 05 · Lapse Press</p>
+                  <h3>Habari, In Your Voice</h3>
+                  <p>Every reminder is drafted in English or Kiswahili, with the right policy, date and amount. You read it, tweak it and send it from your own WhatsApp.</p>
+                  <dl><div><dt>Languages</dt><dd>English, Kiswahili</dd></div><div><dt>Sends</dt><dd>Only when you do</dd></div><div><dt>Channels</dt><dd>WhatsApp, SMS, email</dd></div></dl>
+                </div>
+            </div>
+          </li>
+          <li class="vol " style="--c:#1f7a4d;--sp:#fbf6ea;--w:58px;--hf:0.95">
+            <button type="button" class="vol__spine" aria-expanded="false" aria-controls="vol-06" aria-label="Volume 6: Commission, Counted">
+              <span class="vol__no">06</span><span class="vol__t">Commission, Counted</span><span class="vol__by">Lapse</span>
+            </button>
+            <div class="vol__book" id="vol-06">
+              <div class="vol__cover">
+                <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="300" height="400" fill="#1f7a4d" />
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 06</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
+                  <text x="24" y="128" font-size="66" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-3" opacity="1">KES</text>
+<rect x="78" y="272" width="144" height="13" fill="#cfae6a" /><ellipse cx="150" cy="285" rx="72" ry="15" fill="#cfae6a" /><ellipse cx="150" cy="272" rx="72" ry="15" fill="#f1dfae" stroke="#b9934e" stroke-width="1.2" />
+<rect x="78" y="253" width="144" height="13" fill="#cfae6a" /><ellipse cx="150" cy="266" rx="72" ry="15" fill="#cfae6a" /><ellipse cx="150" cy="253" rx="72" ry="15" fill="#f1dfae" stroke="#b9934e" stroke-width="1.2" />
+<rect x="78" y="234" width="144" height="13" fill="#cfae6a" /><ellipse cx="150" cy="247" rx="72" ry="15" fill="#cfae6a" /><ellipse cx="150" cy="234" rx="72" ry="15" fill="#f1dfae" stroke="#b9934e" stroke-width="1.2" />
+<rect x="78" y="215" width="144" height="13" fill="#cfae6a" /><ellipse cx="150" cy="228" rx="72" ry="15" fill="#cfae6a" /><ellipse cx="150" cy="215" rx="72" ry="15" fill="#f1dfae" stroke="#b9934e" stroke-width="1.2" />
+<rect x="78" y="196" width="144" height="13" fill="#cfae6a" /><ellipse cx="150" cy="209" rx="72" ry="15" fill="#cfae6a" /><ellipse cx="150" cy="196" rx="72" ry="15" fill="#f1dfae" stroke="#b9934e" stroke-width="1.2" />
+<rect x="78" y="177" width="144" height="13" fill="#cfae6a" /><ellipse cx="150" cy="190" rx="72" ry="15" fill="#cfae6a" /><ellipse cx="150" cy="177" rx="72" ry="15" fill="#f1dfae" stroke="#b9934e" stroke-width="1.2" />
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Commission,</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Counted</text>
+                </svg>
+              </div>
+              <div class="vol__info">
+                  <p class="vol__k">Vol. 06 · Lapse Press</p>
+                  <h3>Commission, Counted</h3>
+                  <p>What each insurer owes you, policy by policy. The unpaid ones float to the top, oldest first, so you chase the right desk on the right day.</p>
+                  <dl><div><dt>Tracks</dt><dd>Every insurer</dd></div><div><dt>Shows</dt><dd>Paid, due, overdue</dd></div><div><dt>Chases</dt><dd>Oldest first</dd></div></dl>
+                </div>
+            </div>
+          </li>
+          <li class="vol vol--block" style="--c:#1b1b1a;--sp:#fbf6ea;--w:48px;--hf:0.89">
+            <button type="button" class="vol__spine" aria-expanded="false" aria-controls="vol-07" aria-label="Volume 7: WIBA Without the Panic">
+              <span class="vol__no">07</span><span class="vol__t">WIBA Without the Panic</span><span class="vol__by">Lapse</span>
+            </button>
+            <div class="vol__book" id="vol-07">
+              <div class="vol__cover">
+                <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="300" height="400" fill="#1b1b1a" />
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 07</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
+                  <circle cx="54" cy="104" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="102" cy="104" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="150" cy="104" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="198" cy="104" r="13" fill="#ffd27a" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="246" cy="104" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="54" cy="150" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="102" cy="150" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="150" cy="150" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="198" cy="150" r="13" fill="#ffd27a" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="246" cy="150" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="54" cy="196" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="102" cy="196" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="150" cy="196" r="13" fill="#ffd27a" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="198" cy="196" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
+<circle cx="246" cy="196" r="13" fill="none" stroke="#fbf6ea" stroke-opacity="0.4" stroke-width="1.6" />
+<circle cx="54" cy="242" r="13" fill="none" stroke="#fbf6ea" stroke-opacity="0.4" stroke-width="1.6" />
+<circle cx="102" cy="242" r="13" fill="none" stroke="#fbf6ea" stroke-opacity="0.4" stroke-width="1.6" />
+<circle cx="150" cy="242" r="13" fill="none" stroke="#fbf6ea" stroke-opacity="0.4" stroke-width="1.6" />
+<circle cx="198" cy="242" r="13" fill="none" stroke="#fbf6ea" stroke-opacity="0.4" stroke-width="1.6" />
+<circle cx="246" cy="242" r="13" fill="none" stroke="#fbf6ea" stroke-opacity="0.4" stroke-width="1.6" />
+<text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.8">14 STAFF · KES 8.4M PAYROLL</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">WIBA Without</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">the Panic</text>
+                </svg>
+              </div>
+              <div class="vol__info">
+                  <p class="vol__k">Vol. 07 · Lapse Press</p>
+                  <h3>WIBA Without the Panic</h3>
+                  <p>Work injury cover renews on declared earnings. Lapse asks your employer clients for this year's payroll weeks before it's due.</p>
+                  <dl><div><dt>Asks</dt><dd>6 weeks ahead</dd></div><div><dt>Keeps</dt><dd>Staff counts, payroll</dd></div><div><dt>Prices on</dt><dd>Declared earnings</dd></div></dl>
+                </div>
+            </div>
+          </li>
+          <li class="vol " style="--c:#ecc9bd;--sp:#141414;--w:56px;--hf:0.98">
+            <button type="button" class="vol__spine" aria-expanded="false" aria-controls="vol-08" aria-label="Volume 8: The Family File">
+              <span class="vol__no">08</span><span class="vol__t">The Family File</span><span class="vol__by">Lapse</span>
+            </button>
+            <div class="vol__book" id="vol-08">
+              <div class="vol__cover">
+                <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="300" height="400" fill="#ecc9bd" />
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#141414" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 08</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#141414" stroke-opacity=".35" />
+                  <circle cx="104" cy="186" r="54" fill="#ffffff" stroke="#141414" stroke-opacity=".12" stroke-width="1.5" />
+<text x="104" y="195" font-size="26" font-weight="800" fill="#141414" text-anchor="middle" letter-spacing="-1" opacity="1">WK</text>
+<circle cx="196" cy="186" r="54" fill="#f6dcd4" stroke="#141414" stroke-opacity=".12" stroke-width="1.5" />
+<text x="196" y="195" font-size="26" font-weight="800" fill="#141414" text-anchor="middle" letter-spacing="-1" opacity="1">ZK</text>
+<circle cx="150" cy="150" r="54" fill="#fff6f1" stroke="#141414" stroke-opacity=".12" stroke-width="1.5" />
+<text x="150" y="159" font-size="26" font-weight="800" fill="#141414" text-anchor="middle" letter-spacing="-1" opacity="1">PK</text>
+<text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="1" opacity="0.7">3 MEMBERS · INPATIENT KES 2M</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#141414" text-anchor="start" letter-spacing="-1" opacity="1">The Family</text><text x="24" y="372" font-size="28" font-weight="800" fill="#141414" text-anchor="start" letter-spacing="-1" opacity="1">File</text>
+                </svg>
+              </div>
+              <div class="vol__info">
+                  <p class="vol__k">Vol. 08 · Lapse Press</p>
+                  <h3>The Family File</h3>
+                  <p>Who's on each medical cover, their limits, and the birthdays worth a message. A renewal never quietly drops a child again.</p>
+                  <dl><div><dt>Members</dt><dd>Principal, spouse, children</dd></div><div><dt>Limits</dt><dd>In, out, dental, optical</dd></div><div><dt>Remembers</dt><dd>Birthdays</dd></div></dl>
+                </div>
+            </div>
+          </li>
+          <li class="vol vol--band" style="--c:#6f8aa3;--sp:#fbf6ea;--w:50px;--hf:0.84">
+            <button type="button" class="vol__spine" aria-expanded="false" aria-controls="vol-09" aria-label="Volume 9: Your Book, Imported">
+              <span class="vol__no">09</span><span class="vol__t">Your Book, Imported</span><span class="vol__by">Lapse</span>
+            </button>
+            <div class="vol__book" id="vol-09">
+              <div class="vol__cover">
+                <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="300" height="400" fill="#6f8aa3" />
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 09</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
+                  <rect x="24" y="96" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.25" />
+<rect x="24" y="96" width="30" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
+<rect x="24" y="122" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.33" />
+<rect x="24" y="122" width="47" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
+<rect x="24" y="148" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.41000000000000003" />
+<rect x="24" y="148" width="64" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
+<rect x="24" y="174" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.25" />
+<rect x="24" y="174" width="31" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
+<rect x="24" y="200" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.33" />
+<rect x="24" y="200" width="48" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
+<rect x="24" y="226" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.41000000000000003" />
+<rect x="24" y="226" width="65" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
+<rect x="24" y="252" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.25" />
+<rect x="24" y="252" width="32" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
+<path d="M140 178 H170 M160 168 L171 178 L160 188" fill="none" stroke="#fbf6ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="184" y="104" width="92" height="46" rx="8" fill="#fbf6ea" /><circle cx="200" cy="127" r="8" fill="#6f8aa3" /><rect x="214" y="119" width="48" height="6" rx="3" fill="#6f8aa3" opacity=".7" /><rect x="214" y="130" width="32" height="5" rx="2.5" fill="#6f8aa3" opacity=".4" />
+<rect x="184" y="162" width="92" height="46" rx="8" fill="#fbf6ea" /><circle cx="200" cy="185" r="8" fill="#6f8aa3" /><rect x="214" y="177" width="48" height="6" rx="3" fill="#6f8aa3" opacity=".7" /><rect x="214" y="188" width="32" height="5" rx="2.5" fill="#6f8aa3" opacity=".4" />
+<rect x="184" y="220" width="92" height="46" rx="8" fill="#fbf6ea" /><circle cx="200" cy="243" r="8" fill="#6f8aa3" /><rect x="214" y="235" width="48" height="6" rx="3" fill="#6f8aa3" opacity=".7" /><rect x="214" y="246" width="32" height="5" rx="2.5" fill="#6f8aa3" opacity=".4" />
+<text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.8">EXCEL · CSV · SHEETS</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Your Book,</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Imported</text>
+                </svg>
+              </div>
+              <div class="vol__info">
+                  <p class="vol__k">Vol. 09 · Lapse Press</p>
+                  <h3>Your Book, Imported</h3>
+                  <p>Drop in the spreadsheet you already keep. Lapse tidies the dates, spots missing plates and policy numbers, and asks only for what is missing.</p>
+                  <dl><div><dt>Reads</dt><dd>Excel, CSV, Sheets</dd></div><div><dt>Fixes</dt><dd>Dates, plates, numbers</dd></div><div><dt>Takes</dt><dd>An afternoon</dd></div></dl>
+                </div>
+            </div>
+          </li>
+          <li class="vol " style="--c:#3a3a38;--sp:#fbf6ea;--w:46px;--hf:0.92">
+            <button type="button" class="vol__spine" aria-expanded="false" aria-controls="vol-10" aria-label="Volume 10: Private by Default">
+              <span class="vol__no">10</span><span class="vol__t">Private by Default</span><span class="vol__by">Lapse</span>
+            </button>
+            <div class="vol__book" id="vol-10">
+              <div class="vol__cover">
+                <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="300" height="400" fill="#3a3a38" />
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 10</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
+                  <path d="M110 172 V140 a40 40 0 0 1 80 0 V172" fill="none" stroke="#fbf6ea" stroke-width="14" stroke-linecap="round" />
+<rect x="84" y="166" width="132" height="106" rx="16" fill="#fbf6ea" />
+<circle cx="150" cy="208" r="12" fill="#3a3a38" /><rect x="145.5" y="210" width="9" height="28" rx="3" fill="#3a3a38" />
+<text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.8">STAYS ON YOUR DEVICE</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Private by</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Default</text>
+                </svg>
+              </div>
+              <div class="vol__info">
+                  <p class="vol__k">Vol. 10 · Lapse Press</p>
+                  <h3>Private by Default</h3>
+                  <p>Your book lives in your own account and on your device. Only you can read it, and nothing is ever sent to a client behind your back.</p>
+                  <dl><div><dt>Stored</dt><dd>Your account</dd></div><div><dt>Read by</dt><dd>Only you</dd></div><div><dt>Messages</dt><dd>Sent by you only</dd></div></dl>
+                </div>
+            </div>
+          </li>
+          <li class="vol vol--desk vol--block" style="--c:#ee4423;--sp:#fbf6ea;--w:66px;--hf:1.0">
+            <button type="button" class="vol__spine" aria-expanded="false" aria-controls="vol-11" aria-label="Volume 11: Open Your Desk">
+              <span class="vol__no">11</span><span class="vol__t">Open Your Desk</span><span class="vol__by">Lapse</span>
+            </button>
+            <div class="vol__book" id="vol-11">
+              <div class="vol__cover">
+                <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="300" height="400" fill="#ee4423" />
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 11</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
+                  <circle cx="150" cy="186" r="84" fill="#fbf6ea" />
+<path d="M114 186 H184 M158 160 L185 186 L158 212" fill="none" stroke="#ee4423" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Open Your</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Desk</text>
+                </svg>
+              </div>
+              <div class="vol__info">
+                  <p class="vol__k">Vol. 11 · Your copy</p>
+                  <h3>Your own desk</h3>
+                  <p>It opens with an example book: clients across six insurers and every class, ready to explore. Or leave your email and we'll walk you through it with your own.</p>
+                  <a href="/dashboard.html?start" class="btn btn--ink" data-magnetic data-cursor="Start"><span class="roll"><span>Start free</span><span>Start free</span></span><span class="btn__icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a>
+                  <form class="cta__form" novalidate>
+                    <label class="sr-only" for="email">Your email</label>
+                    <input id="email" name="email" type="email" placeholder="you@agency.co.ke" autocomplete="email" maxlength="254" required />
+                    <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                    <button class="btn btn--ghost" type="submit"><span class="roll"><span>Book a demo</span><span>Book a demo</span></span></button>
+                    <p class="cta__msg" role="status"></p>
+                  </form>
+                  <p class="vol__fine">Sign in to keep your book safe in your account, or look around the example desk first.</p>
+                </div>
+            </div>
+          </li>
+        </ol>
+        <div class="shelf__info" aria-live="polite"></div>
+        <div class="lib__rack">
+          <p>Works with every insurer you place with</p>
+          <ul aria-label="Insurers"><li><b>BR</b><small>Britam</small></li><li><b>CIC</b><small>CIC</small></li><li><b>JA</b><small>Jubilee Allianz</small></li><li><b>APA</b><small>APA</small></li><li><b>IL</b><small>ICEA LION</small></li><li><b>OM</b><small>Old Mutual</small></li><li><b>MA</b><small>Madison</small></li><li><b>SA</b><small>Sanlam Allianz</small></li><li><b>AAR</b><small>AAR</small></li><li><b>JH</b><small>Jubilee Health</small></li><li><b>GA</b><small>GA</small></li><li><b>HE</b><small>Heritage</small></li></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═══ FOOTER: a dark close with the giant line cut out of the file shelf, then the bright band ═══ -->
+    <footer class="ftr">
+      <div class="ftr__top">
+        <div class="ftr__brand">
+          <p class="ftr__logo"><span class="ftr__star" aria-hidden="true">✳</span><span><b>Lapse</b><small>Nairobi</small></span></p>
+          <p class="ftr__lede" data-en="The personal helper for insurance agents. Every policy, every insurer, every client, in one book." data-sw="Msaidizi binafsi wa mawakala wa bima. Kila sera, kila kampuni ya bima, kila mteja, katika kitabu kimoja.">The personal helper for insurance agents. Every policy, every insurer, every client, in one book.</p>
+          <a href="/dashboard.html?start" class="ftr__go" data-cursor="Start"><span class="ftr__go-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg><span data-en="Start free" data-sw="Anza bure">Start free</span></span></a>
+        </div>
+        <div class="ftr__show">
+          <p class="ftr__line1" data-split data-en="Every renewal," data-sw="Kila upyaji,">Every renewal,</p>
+          <p class="ftr__line2" data-reveal="rise">
+            <span class="sr-only" data-en="on time." data-sw="kwa wakati.">on time.</span>
+            <span class="ftr__in" aria-hidden="true"><span class="ftr__fill" data-en="ON" data-sw="KWA">ON</span><span data-en="&nbsp;TIME" data-sw="&nbsp;WAKATI">&nbsp;TIME</span><span class="ftr__dot">.</span></span>
+          </p>
+          <div class="ftr__three">
+            <p class="ftr__note"><span class="ftr__star" aria-hidden="true">✳</span><span data-en="From the first policy to the last renewal." data-sw="Kutoka sera ya kwanza hadi upyaji wa mwisho.">From the first policy to the last renewal.</span></p>
+            <p><small><b>01</b> / <span data-en="Remind" data-sw="Kumbusha">Remind</span></small><span data-en="Every renewal, in the right order." data-sw="Kila upyaji, kwa mpangilio.">Every renewal, in the right order.</span></p>
+            <p><small><b>02</b> / <span data-en="Quote" data-sw="Linganisha">Quote</span></small><span data-en="Every insurer, levies included." data-sw="Kila kampuni, pamoja na tozo.">Every insurer, levies included.</span></p>
+            <p><small><b>03</b> / <span data-en="Keep" data-sw="Tunza">Keep</span></small><span data-en="Every client, every year." data-sw="Kila mteja, kila mwaka.">Every client, every year.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ftr__band">
+        <div class="ftr__mast">
+          <p class="ftr__big"><span class="sr-only">001 Lapse</span><span data-letters aria-hidden="true">001</span><span class="ftr__star" aria-hidden="true">✳</span><span data-letters aria-hidden="true">LAPSE</span></p>
+          <p class="ftr__about" data-en="Made in Nairobi for the 15,000 licensed insurance agents in Kenya*. Independent of every insurer." data-sw="Imetengenezwa Nairobi kwa mawakala 15,000 wa bima wenye leseni nchini Kenya*. Huru kutoka kwa kila kampuni ya bima.">Made in Nairobi for the 15,000 licensed insurance agents in Kenya*. Independent of every insurer.</p>
+          <a class="ftr__badge" href="/dashboard.html"><span class="ftr__badge-i" aria-hidden="true">L</span><span class="ftr__badge-t"><small data-en="Try it with" data-sw="Jaribu na">Try it with</small><b data-en="A sample book" data-sw="Kitabu cha mfano">A sample book</b></span><span class="ftr__badge-n"><b>45</b><small data-en="policies" data-sw="sera">policies</small></span></a>
+        </div>
+        <nav class="ftr__cols" aria-label="Footer">
+          <div>
+            <h3 data-en="Product" data-sw="Bidhaa">Product</h3>
+            <ul>
+              <li><a href="/dashboard.html" data-en="Log in" data-sw="Ingia">Log in</a></li>
+              <li><a href="#branches" data-en="Every branch" data-sw="Kila aina ya bima">Every branch</a></li>
+              <li><a href="#pricing" data-en="Pricing" data-sw="Bei">Pricing</a></li>
+              <li><a href="#demo" data-en="Book a demo" data-sw="Omba onyesho">Book a demo</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-en="Covers" data-sw="Bima">Covers</h3>
+            <ul>
+              <li data-en="Motor" data-sw="Magari">Motor</li>
+              <li data-en="Medical" data-sw="Matibabu">Medical</li>
+              <li data-en="Life" data-sw="Maisha">Life</li>
+              <li>WIBA</li>
+              <li data-en="Property &amp; travel" data-sw="Mali na safari">Property &amp; travel</li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-en="Made for" data-sw="Kwa ajili ya">Made for</h3>
+            <ul>
+              <li data-en="Independent agents" data-sw="Mawakala huru">Independent agents</li>
+              <li data-en="Agencies" data-sw="Mashirika ya uwakala">Agencies</li>
+              <li data-en="Brokers" data-sw="Madalali">Brokers</li>
+              <li data-en="Kenya, then East Africa" data-sw="Kenya, kisha Afrika Mashariki">Kenya, then East Africa</li>
+            </ul>
+          </div>
+          <div>
+            <h3><span data-en="Follow" data-sw="Tufuate">Follow</span> <small class="ftr__chip" data-en="Soon" data-sw="Inakuja">Soon</small></h3>
+            <ul class="ftr__soon">
+              <li>WhatsApp</li>
+              <li>LinkedIn</li>
+              <li>Instagram</li>
+              <li>X</li>
+            </ul>
+          </div>
+        </nav>
+        <div class="ftr__bar">
+          <span>© 2026 Lapse</span>
+          <span class="ftr__legal"><a href="/privacy.html" data-en="Privacy" data-sw="Faragha">Privacy</a><a href="/terms.html" data-en="Terms" data-sw="Masharti">Terms</a></span>
+          <span data-en="Built for agents. Made in Nairobi." data-sw="Kwa mawakala. Imetengenezwa Nairobi.">Built for agents. Made in Nairobi.</span>
+          <span class="ftr__lang" role="group" aria-label="Footer language"><button type="button" class="is-on" data-fl="en" aria-pressed="true">EN</button><button type="button" data-fl="sw" aria-pressed="false">SW</button></span>
+          <a href="#top" class="ftr__up" aria-label="Back to the top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg></a>
+        </div>
+        <p class="ftr__src" data-en="* Insurance Regulatory Authority, annual industry data for 2024. Sample rates and levies are illustrations; always confirm with the insurer." data-sw="* Mamlaka ya Udhibiti wa Bima (IRA), takwimu za mwaka 2024. Viwango na tozo ni mifano; thibitisha kila mara na kampuni ya bima.">* Insurance Regulatory Authority, annual industry data for 2024. Sample rates and levies are illustrations; always confirm with the insurer.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/site/site.js"></script>
+  </body>
+</html>

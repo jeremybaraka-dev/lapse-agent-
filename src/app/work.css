@@ -1,0 +1,500 @@
+/* ═══════════════════════════════════════════════════════
+   The rest of the job: claims, money in, leads, your licence.
+   Built from the desk's own pieces (boards, ledgers, chips); only what's new lives here.
+   ═══════════════════════════════════════════════════════ */
+
+/* boards you open, rather than drag */
+.kanban--claims,
+.kanban--leads {
+  grid-auto-columns: minmax(240px, 1fr);
+  margin-bottom: 14px;
+}
+.kanban--claims .kcol,
+.kanban--leads .kcol {
+  min-height: 280px;
+}
+.kanban--claims .kcard,
+.kanban--leads .kcard {
+  cursor: pointer;
+}
+.kanban--leads .kcard__what {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* how many of a claim's documents are in */
+.docbar {
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  overflow: hidden;
+}
+.docbar i {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  border-radius: inherit;
+  background: var(--leaf);
+  transform-origin: left;
+  animation: grow 0.9s var(--ease) both;
+}
+
+/* rows you can open */
+.ledger li.is-click {
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.ledger li.is-click:hover {
+  background: var(--panel-2);
+}
+
+/* two cards side by side (payments + plans, ideas + closed) */
+.money {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.money--stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* paste an M-Pesa message */
+.paste {
+  margin-bottom: 14px;
+  padding: 14px 18px;
+}
+.paste__box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--muted);
+}
+.paste__box .i {
+  margin-top: 4px;
+  flex: none;
+}
+.paste__box textarea {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  background: transparent;
+  font: 600 14px/1.5 var(--sans);
+  color: var(--ink);
+}
+.paste__box textarea::placeholder {
+  color: var(--muted);
+}
+.paste:focus-within {
+  box-shadow: 0 0 0 2px var(--jac-3), var(--shadow);
+}
+
+/* whose money is this: the likely matches */
+.sugg {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+.sugg__k {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--muted);
+}
+.sugg__row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.sugg__row:has(.sugg__main:only-of-type) {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.sugg__row input {
+  accent-color: var(--jac);
+}
+.sugg__row.is-on {
+  border-color: var(--jac-3);
+  background: var(--jac-2);
+}
+.sugg__main b {
+  display: block;
+  font-size: 13.5px;
+}
+.sugg__main small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sugg__why {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--leaf);
+  text-align: right;
+}
+
+/* a claim's file */
+.clm__meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+.clm__what {
+  margin: 6px 0 2px;
+  font-family: var(--hand);
+  font-size: 22px;
+  line-height: 1.2;
+}
+.seg--steps {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 14px 0;
+  border-radius: 18px;
+}
+.clm__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 18px;
+  align-items: start;
+}
+.checks--list {
+  display: grid;
+  gap: 6px;
+}
+.checks--list .chk {
+  display: flex;
+}
+.clm__side {
+  display: grid;
+  gap: 12px;
+}
+.clm__foot,
+.lead__foot {
+  flex-wrap: wrap;
+}
+.lead__foot [aria-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* the client's claims, in their file */
+.file__claims {
+  margin-bottom: 14px;
+}
+
+/* instalments in the policy form */
+.plan {
+  margin-top: 14px;
+}
+.plan .plan__f {
+  width: 100%;
+  margin-top: 6px;
+}
+.plan .plan__f[hidden] {
+  display: none;
+}
+
+/* your training hours */
+.cpd__k {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0 8px;
+  font-size: 13.5px;
+}
+.cpd__k .age {
+  flex: 1;
+  max-width: 320px;
+}
+.cpd__add {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 110px auto;
+  gap: 10px;
+  align-items: end;
+  margin-top: 12px;
+}
+
+/* a table that scrolls sideways inside its card on small screens, instead of stretching it */
+.tbl-wrap {
+  overflow-x: auto;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+.tbl-wrap .tbl {
+  min-width: 560px;
+}
+
+@media (max-width: 1080px) {
+  .money,
+  .clm__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .money .card__head,
+  .kanban + .card .card__head {
+    flex-wrap: wrap;
+  }
+  .ledger li .ledger__amt {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+@media (max-width: 700px) {
+  .cpd__add {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sugg__row {
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+  .sugg__why {
+    grid-column: 3;
+    text-align: left;
+  }
+}
+
+/* ═════════════ Today: the morning brief in ink, and the day sorted by the part of the job ═════════════ */
+.brief {
+  background: #151413;
+  color: #f3f1ec;
+  box-shadow: 0 30px 60px -40px rgba(17, 17, 17, 0.6);
+}
+.brief__glow i:first-child {
+  background: color-mix(in srgb, var(--lc, #ee4423) 52%, transparent);
+}
+.brief__glow i:last-child {
+  background: rgba(217, 165, 46, 0.2);
+}
+.brief__hello .eyebrow {
+  color: rgba(243, 241, 236, 0.5);
+}
+.brief .display {
+  color: #f7f5f0;
+}
+.brief__lead {
+  color: rgba(243, 241, 236, 0.7);
+}
+.brief__lead b {
+  color: #fff;
+}
+.brief__lead .hl {
+  color: #fff;
+  background: linear-gradient(transparent 62%, rgba(238, 68, 35, 0.55) 62%);
+}
+.brief .ring__bg {
+  stroke: rgba(255, 255, 255, 0.14);
+}
+.brief .ring__fg {
+  stroke: var(--red);
+}
+.brief .ring__label {
+  color: #f7f5f0;
+}
+.brief .btn--ink {
+  background: #f7f5f0;
+  color: #111;
+}
+.brief .btn--ink:hover {
+  background: var(--red);
+  color: #fff;
+}
+.brief .btn--ghost {
+  background: transparent;
+  color: #f7f5f0;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.brief .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.glance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.glance a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 15px 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: #f3f1ec;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.25s, transform 0.35s var(--ease);
+}
+.glance a:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+.glance b {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--g, #ee4423);
+  color: #fff;
+  font-family: var(--heavy);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.tgroup {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.tgroup__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 8px 4px 2px;
+  font-family: var(--heavy);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.tgroup__head .i {
+  color: var(--muted);
+}
+.tgroup__head b {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e7e6e2;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.tgroup__head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.tgroup__more {
+  justify-self: start;
+  margin-left: 4px;
+  padding: 6px 2px;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line-2);
+  cursor: pointer;
+}
+.tgroup__more:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+/* ═════════════ your account ═════════════ */
+.dot--sun {
+  background: var(--sun);
+}
+.dot--clay {
+  background: var(--clay);
+}
+.dlg--acct .dlg__card {
+  max-width: 460px;
+}
+.acct {
+  display: grid;
+  gap: 14px;
+}
+.acct__lede {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.acct__form {
+  display: grid;
+  gap: 12px;
+}
+.acct__go {
+  width: 100%;
+}
+.acct__alt {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+.acct__guest {
+  width: 100%;
+}
+.acct__fine {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.acct__fine .i {
+  flex: none;
+  margin-top: 1px;
+}
+.acct__who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.acct__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.acct__row p {
+  max-width: 52em;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* ═════════════ the sidebar always fits: it scrolls inside itself, and tightens on short screens ═════════════ */
+.side {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.side::-webkit-scrollbar {
+  display: none;
+}
+.side__foot {
+  padding-top: 14px;
+}
+@media (max-height: 860px) {
+  .side__link {
+    height: 38px;
+  }
+  .brand {
+    padding-bottom: 16px;
+  }
+  .side__foot {
+    gap: 10px;
+  }
+}
+@media (max-height: 700px) {
+  .side__shelf {
+    display: none;
+  }
+}
