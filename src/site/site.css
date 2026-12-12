@@ -6776,3 +6776,69 @@ html.js [data-reveal='rise'].is-in .ftr__in > span {
 .ftr__legal a:hover {
   text-decoration-thickness: 2px;
 }
+
+/* ═════════════ Dec 2026: /03 in white on black, /04 in black on yellow ═════════════ */
+.branches__head .h2,
+.branches__head .h2 em,
+.branches__cls,
+.branches__count {
+  color: #fff;
+}
+.branches__lede {
+  color: rgba(255, 255, 255, 0.78);
+}
+.motor {
+  --bg: #f6d64f;
+  --bg-2: #f6d64f;
+  --bg-3: rgba(17, 17, 17, 0.14);
+  --ink: #111111;
+  --ink-2: #2b2a22;
+  --muted: #5a5236;
+  --soft: rgba(17, 17, 17, 0.45);
+  --line: rgba(17, 17, 17, 0.14);
+  background: #f6d64f;
+  color: #111;
+}
+.motor .h2 em {
+  color: rgba(17, 17, 17, 0.42);
+}
+.motor .lead,
+.motor .fine {
+  color: #2b2a22;
+}
+.motor .compare li {
+  background: rgba(255, 255, 255, 0.5);
+}
+.motor .compare li.is-best {
+  background: #fff;
+}
+
+/* ═════════════ calm hand-offs: every section rises over the last on rounded shoulders,
+   and the one underneath dims softly as it goes (the veil is driven by site.js) ═════════════ */
+main > section {
+  position: relative;
+}
+.motor,
+.morning,
+.lang,
+.cta {
+  margin-top: -36px;
+  border-radius: 36px 36px 0 0;
+}
+.handoff {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: #0b0b0a;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .motor,
+  .morning,
+  .lang,
+  .cta {
+    margin-top: -24px;
+    border-radius: 24px 24px 0 0;
+  }
+}

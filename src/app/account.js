@@ -2,7 +2,8 @@
 
 import { store } from './store.js';
 import { modal, esc, icon, toast, $, roll } from './ui.js';
-import { configured, state, signIn, signUp, signOut, resetPassword, pull, push, queue, onCloud, CAPTCHA_KEY, MIN_PASSWORD, takeLink, setPassword } from './cloud.js';
+import { configured, state, signIn, signUp, signOut, resetPassword, pull, push, queue, onCloud, CAPTCHA_KEY, MIN_PASSWORD, takeLink, setPassword, getBase, setBase, onMerged } from './cloud.js';
+import { merge } from './merge.js';
 
 // Cloudflare Turnstile, when a site key is set: a quiet "are you human" check that stops bots signing up in bulk
 let turnstile = null;
@@ -16,7 +17,8 @@ const loadTurnstile = () =>
     document.head.append(s);
   }));
 
-// after signing in (and on every visit): the newer book wins
+// after signing in, on every visit, and whenever the desk comes back into view: put this device's book and the
+// account's together. Changes made on another device (a phone, a laptop) are merged in, never overwritten
 export async function syncNow({ quiet = false } = {}) {
   if (!state().signedIn) return null;
   try {
@@ -24,14 +26,25 @@ export async function syncNow({ quiet = false } = {}) {
     const local = store.s;
     const onlyExample = local.clients.every((c) => c.sample);
     if (row?.data && Array.isArray(row.data.policies)) {
-      const cloudAt = row.data.savedAt || row.updated_at || '';
-      if (onlyExample || !local.savedAt || cloudAt > local.savedAt) {
+      const base = getBase();
+      // a fresh device (only the example book): take the account's book as it is
+      if (onlyExample) {
+        setBase(row.updated_at, row.data);
         store.replace(row.data);
         if (!quiet) toast('Your book is up to date from your account', { tone: 'leaf' });
         return 'pulled';
       }
-      await push(local);
-      return 'pushed';
+      // nothing new in the account since this device last saw it: just send this device's changes
+      if (base?.rev === row.updated_at) {
+        await push(local);
+        return 'pushed';
+      }
+      // the account moved on (another device saved): merge, show the result, and save it
+      setBase(row.updated_at, row.data);
+      store.replace(merge(base?.data, local, row.data));
+      await push(store.s);
+      if (!quiet) toast('Your book is up to date with your other devices', { tone: 'leaf' });
+      return 'merged';
     }
     // a brand new account starts with an empty desk, unless this device already holds real clients
     if (onlyExample) store.clearAll();
@@ -44,9 +57,17 @@ export async function syncNow({ quiet = false } = {}) {
   }
 }
 
-// every save on this device follows to the account
+// every save on this device follows to the account; a merged book comes back onto the desk; and when the desk
+// comes back into view (switching from the phone to the laptop), it picks up what the other device did
 export function wireCloud() {
   store.onSaved((s) => queue(() => s));
+  onMerged((data) => store.replace(data));
+  let last = Date.now();
+  addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || Date.now() - last < 20000) return;
+    last = Date.now();
+    syncNow({ quiet: true });
+  });
 }
 
 const form = (mode) => `

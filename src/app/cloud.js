@@ -5,6 +5,8 @@
 // Setup: put the project URL and the public anon key in .env.local (see .env.example),
 // and run supabase/schema.sql once in the Supabase SQL editor. Row-level security keeps each book private.
 
+import { merge } from './merge.js';
+
 const URL = (import.meta.env.VITE_SUPABASE_URL || '').replace(/\/$/, '');
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 const SESSION = 'lapse.session.v1';
@@ -122,6 +124,7 @@ export async function signUp(email, password, name, captcha) {
 
 export async function signOut() {
   const s = session;
+  dropBase();
   keep(null);
   setStatus('idle');
   if (s && configured) fetch(`${URL}/auth/v1/logout`, { method: 'POST', headers: headers(s) }).catch(() => {});
@@ -159,7 +162,11 @@ export async function setPassword(password) {
   if (!res.ok) throw new Error(await why(res));
 }
 
-/* ---------------- the book in the cloud: one row per agent ---------------- */
+/* ---------------- the book in the cloud: one row per agent ----------------
+   Two devices (a phone and a laptop) can both edit the book. Each device remembers the last version of the row it
+   saw (its updated_at, and the book as it was then: the "base"). A save only lands if the row is still at that
+   version; if the other device saved in between, this one pulls their book, merges the two record by record
+   (merge.js) and saves the merged book. So neither device's changes are lost. */
 export async function pull() {
   const s = await authed();
   if (!s) return null;
@@ -169,6 +176,33 @@ export async function pull() {
   return rows[0] || null;
 }
 
+// the last version this device saw, kept per account (and wiped at sign-out: it is a copy of the book)
+const baseKey = () => session?.user?.id && `lapse.cloud.base.${session.user.id}`;
+export function getBase() {
+  try {
+    const b = JSON.parse(localStorage.getItem(baseKey()));
+    return b?.rev ? { rev: b.rev, data: JSON.parse(b.data) } : null;
+  } catch {
+    return null;
+  }
+}
+// `data` is the book's JSON text exactly as the account has it, so later edits on this device never leak into it
+const keepBase = (rev, dataText) => {
+  const k = baseKey();
+  if (!k) return;
+  try {
+    localStorage.setItem(k, JSON.stringify({ rev, data: dataText }));
+  } catch {
+    localStorage.removeItem(k); // storage full: merge without a base (keeps everything from both sides)
+  }
+};
+export const setBase = (rev, data) => keepBase(rev, JSON.stringify(data));
+const dropBase = () => baseKey() && localStorage.removeItem(baseKey());
+
+// how a merged book gets back onto the desk (account.js points this at the store)
+let applyMerged = null;
+export const onMerged = (fn) => (applyMerged = fn);
+
 const MAX_BYTES = 4_500_000; // a book this big needs splitting, not one request
 let inflight = null;
 let retries = 0;
@@ -177,36 +211,57 @@ export async function push(data) {
   if (inflight) return inflight.then(() => push(data));
   const s = await authed();
   if (!s) return false;
-  const body = JSON.stringify({ user_id: s.user.id, data, updated_at: new Date().toISOString() });
-  if (body.length > MAX_BYTES) {
-    setStatus('error');
-    console.warn('Lapse: the book is too large to sync in one go.');
-    return false;
-  }
   setStatus('saving');
-  inflight = send(s, body);
+  inflight = send(s, data);
   try {
     return await inflight;
   } finally {
     inflight = null;
   }
 }
-async function send(s, body) {
+
+// one attempt to write the row: true when it landed, false when the other device saved first
+async function write(s, base, dataText) {
+  const at = new Date().toISOString();
+  const body = `{"user_id":${JSON.stringify(s.user.id)},"updated_at":"${at}","data":${dataText}}`;
+  if (body.length > MAX_BYTES) throw Object.assign(new Error('The book is too large to sync in one go.'), { fatal: true });
+  const pref = { ...headers(s), Prefer: 'return=representation' };
+  const res = base?.rev
+    ? await fetch(`${URL}/rest/v1/desks?user_id=eq.${s.user.id}&updated_at=eq.${encodeURIComponent(base.rev)}&select=updated_at`, { method: 'PATCH', headers: pref, body })
+    : await fetch(`${URL}/rest/v1/desks?select=updated_at`, { method: 'POST', headers: pref, body });
+  if (res.status === 409) return false; // a row already exists (first save from this device)
+  if (!res.ok) throw new Error(await why(res));
+  const rows = await res.json();
+  if (!rows.length) return false; // the row moved on since this device last saw it
+  keepBase(rows[0].updated_at, dataText);
+  return true;
+}
+
+async function send(s, data) {
   try {
-    const res = await fetch(`${URL}/rest/v1/desks?on_conflict=user_id`, {
-      method: 'POST',
-      headers: { ...headers(s), Prefer: 'resolution=merge-duplicates,return=minimal' },
-      body,
-    });
-    if (!res.ok) throw new Error(await why(res));
-    retries = 0;
-    setStatus('saved');
-    return true;
+    for (let round = 0; round < 4; round++) {
+      const base = getBase();
+      if (await write(s, base, JSON.stringify(data))) {
+        retries = 0;
+        setStatus('saved');
+        return true;
+      }
+      // the other device saved in between: take its book, put both together, and try again on top of it
+      const row = await pull();
+      if (!row?.data) {
+        dropBase();
+        continue;
+      }
+      data = merge(base?.data, data, row.data);
+      setBase(row.updated_at, row.data);
+      applyMerged?.(data);
+    }
+    throw new Error('The book kept changing on another device. It will try again shortly.');
   } catch (e) {
     setStatus(navigator.onLine === false ? 'offline' : 'error');
     console.warn('Lapse cloud save failed:', e.message);
     // try again later (5s, 20s, a minute); the book is safe on this device meanwhile
-    if (retries < 3 && navigator.onLine !== false) {
+    if (!e.fatal && retries < 3 && navigator.onLine !== false) {
       const wait = [5000, 20000, 60000][retries++];
       setTimeout(() => lastGet && push(lastGet()), wait);
     }

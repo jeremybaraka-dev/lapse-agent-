@@ -1828,6 +1828,22 @@ function scenes() {
   // measure them top to bottom on every refresh so each one counts the pins above it
   ScrollTrigger.addEventListener('refreshInit', () => ScrollTrigger.sort());
 
+  /* calm hand-offs: each section lies on top of the one before it (so its rounded shoulders rise over it),
+     and the one underneath dims a little as the next one comes up. Only opacity moves, so the pinned
+     sections are never disturbed */
+  const rooms = $$('main > section');
+  rooms.forEach((s, i) => (s.style.zIndex = String(i + 1)));
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    rooms.slice(0, -1).forEach((s, i) => {
+      const veil = document.createElement('div');
+      veil.className = 'handoff';
+      veil.setAttribute('aria-hidden', 'true');
+      s.append(veil);
+      gsap.fromTo(veil, { opacity: 0 }, { opacity: 0.4, ease: 'none', scrollTrigger: { trigger: rooms[i + 1], start: 'top bottom', end: 'top 8%', scrub: 0.9 } });
+    });
+    return () => $$('.handoff').forEach((v) => v.remove());
+  });
+
   mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
     /* 2. the case file: each page slides up over the last, which sinks back a little and dims, like a file
        going under the pile; the film on the arriving page settles into its frame */
