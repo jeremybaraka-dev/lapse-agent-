@@ -6842,3 +6842,8 @@ main > section {
     border-radius: 24px 24px 0 0;
   }
 }
+
+/* no section numbers: the Habari steps sit flush now their /01 /02 are gone */
+.lang .lang__left .lang__spec {
+  padding-left: 0;
+}
