@@ -21,7 +21,6 @@
   --pad: clamp(18px, 2.6vw, 44px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-  --ann: 0px;
   --fc: #ee4423;
 }
 *,
@@ -470,8 +469,7 @@ html.js [data-draw] path {
   position: absolute;
   left: 0;
   top: 0;
-  box-sizing: border-box;
-  border: 0 solid var(--red);
+  background: var(--red);
   border-radius: 50%;
   opacity: 0;
 }
@@ -555,6 +553,14 @@ html.js [data-draw] path {
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   box-shadow: 0 1px 0 var(--line);
+}
+/* phones: a nearly solid bar, because frosted glass is redrawn on every step of a scroll */
+@media (max-width: 900px) {
+  .hdr.is-solid {
+    background: rgba(241, 241, 239, 0.97);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 .hdr.is-hidden {
   transform: translateY(-110%);
@@ -1416,7 +1422,7 @@ html.js [data-draw] path {
   display: grid;
   gap: 6px;
 }
-.compare li {
+.compare .cmp {
   display: grid;
   grid-template-columns: 130px 1fr auto;
   gap: 14px;
@@ -1427,11 +1433,11 @@ html.js [data-draw] path {
   font-size: 14px;
   font-weight: 700;
 }
-.compare li.is-best {
+.compare .cmp.is-best {
   background: #fff;
   box-shadow: 0 0 0 1.5px var(--ink);
 }
-.compare li span:first-child small {
+.compare .cmp span:first-child small {
   display: block;
   font-size: 10.5px;
   font-weight: 800;
@@ -1453,7 +1459,7 @@ html.js [data-draw] path {
   background: var(--ink);
   transform-origin: left;
 }
-.compare li.is-best .compare__bar i {
+.compare .cmp.is-best .compare__bar i {
   background: var(--red);
 }
 .compare b {
@@ -1797,7 +1803,7 @@ html.js [data-draw] path {
   padding: 2px 7px;
   border-radius: 999px;
   background: var(--red-2);
-  color: var(--red);
+  color: #c2300f;
   font-size: 10.5px;
 }
 .bill__b.is-on {
@@ -2347,7 +2353,7 @@ html.js .scheds .sched.is-in:hover {
   font-size: 7px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #6b6a64;
 }
 
 @media (max-width: 760px) {
@@ -2977,18 +2983,31 @@ html.js [data-reveal='rise'].is-in .ftr__in > span {
   position: absolute;
   inset: -12%;
   z-index: -2;
-  filter: blur(70px);
 }
+/* the light is painted soft (a gradient), not blurred live: a moving blur is the heaviest thing a phone can be asked for */
 .store__glow i {
   position: absolute;
-  border-radius: 50%;
+  will-change: transform;
+}
+.store__glow i::before {
+  content: '';
+  position: absolute;
+  inset: -110px;
+  background: radial-gradient(
+    closest-side,
+    var(--g) calc(100% - 220px),
+    color-mix(in srgb, var(--g) 84%, transparent) calc(100% - 165px),
+    color-mix(in srgb, var(--g) 50%, transparent) calc(100% - 110px),
+    color-mix(in srgb, var(--g) 16%, transparent) calc(100% - 55px),
+    transparent
+  );
 }
 .store__glow i:nth-child(1) {
   left: 24%;
   top: 4%;
   width: 52%;
   height: 64%;
-  background: color-mix(in srgb, var(--a) 82%, #fff);
+  --g: color-mix(in srgb, var(--a) 82%, #fff);
   animation: drift 14s ease-in-out infinite alternate;
 }
 .store__glow i:nth-child(2) {
@@ -2996,7 +3015,7 @@ html.js [data-reveal='rise'].is-in .ftr__in > span {
   top: 38%;
   width: 46%;
   height: 60%;
-  background: color-mix(in srgb, var(--a) 40%, #fff);
+  --g: color-mix(in srgb, var(--a) 40%, #fff);
   animation: drift 18s ease-in-out -6s infinite alternate-reverse;
 }
 .store__glow i:nth-child(3) {
@@ -3004,9 +3023,22 @@ html.js [data-reveal='rise'].is-in .ftr__in > span {
   top: 22%;
   width: 46%;
   height: 58%;
-  background: color-mix(in srgb, var(--a) 85%, #000);
+  --g: color-mix(in srgb, var(--a) 85%, #000);
   opacity: 0.5;
   animation: drift 16s ease-in-out -3s infinite alternate;
+}
+@media (min-width: 761px) {
+  .store__glow i::before {
+    inset: -150px;
+    background: radial-gradient(
+      closest-side,
+      var(--g) calc(100% - 320px),
+      color-mix(in srgb, var(--g) 84%, transparent) calc(100% - 235px),
+      color-mix(in srgb, var(--g) 50%, transparent) calc(100% - 150px),
+      color-mix(in srgb, var(--g) 16%, transparent) calc(100% - 70px),
+      transparent
+    );
+  }
 }
 @keyframes drift {
   to {
@@ -3181,8 +3213,6 @@ html.js [data-reveal='rise'].is-in .ftr__in > span {
   padding: 6px 18px;
   border-radius: 999px;
   background: rgba(20, 18, 16, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   color: #f2f0ea;
 }
 .store__pill small {
@@ -4480,6 +4510,44 @@ html.js [data-reveal='rise'].is-in .ftr__in > span {
 }
 .vine .sway.is-ruffle {
   animation: vRuffle 0.9s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+/* phones: the whole vine sways as one, which the phone can do without redrawing every leaf */
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .vine .sway.idle {
+    animation: none;
+  }
+  .vine {
+    transform-origin: 50% 0%;
+    animation: vSwayAll 5.5s ease-in-out infinite alternate;
+  }
+}
+@keyframes vSwayAll {
+  from {
+    transform: rotate(-0.5deg);
+  }
+  to {
+    transform: rotate(0.5deg);
+  }
+}
+/* keyboard users: the first Tab offers a way past the menu */
+.skip {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 90;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+/* out of sight, nothing keeps moving */
+.is-away :is(.sway, .vine, .store__glow i, .ftr__star, .pcard__shine, .typing i, .fix__live, .cover__hint i) {
+  animation-play-state: paused !important;
 }
 /* pulling a file sends a ripple of blooms along the vine */
 .vine .bloom {
@@ -6745,7 +6813,7 @@ html.js [data-reveal='rise'].is-in .ftr__in > span {
   color: #a9a7a0;
 }
 .lang .lang__spec li {
-  color: #5f5d58;
+  color: #8a8882;
 }
 .lang .lang__spec li.is-on {
   color: #f3f1ec;
@@ -6800,16 +6868,16 @@ html.js [data-reveal='rise'].is-in .ftr__in > span {
   color: #111;
 }
 .motor .h2 em {
-  color: rgba(17, 17, 17, 0.42);
+  color: rgba(17, 17, 17, 0.56);
 }
 .motor .lead,
 .motor .fine {
   color: #2b2a22;
 }
-.motor .compare li {
+.motor .compare .cmp {
   background: rgba(255, 255, 255, 0.5);
 }
-.motor .compare li.is-best {
+.motor .compare .cmp.is-best {
   background: #fff;
 }
 

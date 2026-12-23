@@ -3,18 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Lapse · the personal helper for insurance agents</title>
-    <meta name="description" content="Lapse keeps an insurance agent's whole book in one place: motor, medical, life, WIBA and property, across every insurer. It reminds, quotes, tracks valuations, premiums and commission, in English and Kiswahili." />
+    <title>Lapse · The app for insurance agents in Kenya</title>
+    <meta name="description" content="Run your whole insurance book in one place: renewals, quotes, premiums and commission across every insurer. Reminders in English and Kiswahili." />
     <meta name="theme-color" content="#f1f1ef" />
     <link rel="canonical" href="__SITE_URL__/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/img/photo/wiba.webp" as="image" type="image/webp" />
     <link rel="manifest" href="/site.webmanifest" />
     <!-- how the link looks when it's shared on WhatsApp, LinkedIn, X and the rest -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lapse" />
     <meta property="og:locale" content="en_KE" />
-    <meta property="og:title" content="Lapse · the personal helper for insurance agents" />
+    <meta property="og:title" content="Lapse · The app for insurance agents in Kenya" />
     <meta property="og:description" content="Every policy, every insurer, every renewal, on time. Reminders in English and Kiswahili, quotes across insurers, and your whole book in one place." />
     <meta property="og:url" content="__SITE_URL__/" />
     <meta property="og:image" content="__SITE_URL__/og.png" />
@@ -22,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Lapse: every renewal, on time." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Lapse · the personal helper for insurance agents" />
+    <meta name="twitter:title" content="Lapse · The app for insurance agents in Kenya" />
     <meta name="twitter:description" content="Every policy, every insurer, every renewal, on time." />
     <meta name="twitter:image" content="__SITE_URL__/og.png" />
     <style>
@@ -30,8 +31,44 @@
       html { background: #f1f1ef; }
       body { visibility: hidden; }
     </style>
+    <!-- without JavaScript there is no intro to wait for: show the page as it is -->
+    <noscript><style>.loader { display: none; } body.is-loading { overflow: auto; height: auto; }</style></noscript>
+    <!-- what the page is about, for search engines (left out of a build that doesn't know its own address) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "@id": "__SITE_URL__/#org", "name": "Lapse", "url": "__SITE_URL__/", "logo": "__SITE_URL__/icon-512.png", "areaServed": { "@type": "Country", "name": "Kenya" } },
+          { "@type": "WebSite", "@id": "__SITE_URL__/#site", "name": "Lapse", "url": "__SITE_URL__/", "inLanguage": "en-KE", "publisher": { "@id": "__SITE_URL__/#org" } },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Lapse",
+            "url": "__SITE_URL__/",
+            "image": "__SITE_URL__/og.png",
+            "description": "Run your whole insurance book in one place: renewals, quotes, premiums and commission across every insurer. Reminders in English and Kiswahili.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "publisher": { "@id": "__SITE_URL__/#org" },
+            "offers": [
+              { "@type": "Offer", "name": "Solo, monthly", "price": "1500", "priceCurrency": "KES" },
+              { "@type": "Offer", "name": "Agency, monthly", "price": "4500", "priceCurrency": "KES" }
+            ]
+          },
+          {
+            "@type": "VideoObject",
+            "name": "How a policy quietly lapses",
+            "description": "The Lapse film: a renewal slips past a busy agent, and what happens when Lapse remembers.",
+            "thumbnailUrl": "__SITE_URL__/media/lapse-film.webp",
+            "contentUrl": "__SITE_URL__/media/lapse-film-720.mp4",
+            "uploadDate": "2026-12-23T08:00:00+03:00",
+            "duration": "PT48S"
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="site is-loading">
+    <a class="skip" href="#branches">Skip to content</a>
     <!-- Preloader: the word, and its full stop (built in site.js) -->
     <div class="loader" aria-hidden="true"></div>
     <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
@@ -128,8 +165,7 @@
               <h3>Motor <em>cover</em></h3>
               <div class="bcard__more"><div>
               <div class="bcard__art bcard__art--car">
-                <svg viewBox="0 0 220 90" aria-hidden="true"><path d="M18 64h184M30 64V50l18-22c3-4 7-6 12-6h70c6 0 11 2 15 6l22 22 24 6v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="66" r="12" fill="#fffcf6" stroke="currentColor" stroke-width="3"/><circle cx="164" cy="66" r="12" fill="#fffcf6" stroke="currentColor" stroke-width="3"/><path d="M64 30h34v20H50zM106 30h28l18 20h-46z" fill="currentColor" opacity=".14"/></svg>
-                <span class="plate">KDA 314P</span>
+                <img class="bcard__photo" src="/img/photo/motor.webp" alt="A red Mazda 6 with the plate KDA 314P" width="900" height="520" loading="lazy" decoding="async" />
                 <span class="bcard__chips"><b>Comprehensive</b><b>TPFT</b><b>TPO</b></span>
               </div>
               <ul><li>Private, commercial, PSV, taxi, boda boda</li><li>Sum insured, valuation date, add-ons</li><li>Digital certificate after every renewal</li></ul>
@@ -140,8 +176,8 @@
               <h3>Medical <em>cover</em></h3>
               <div class="bcard__more"><div>
               <div class="bcard__art bcard__art--fam">
-                <span class="fam"><i>WK</i><i>PK</i><i>ZK</i></span>
-                <span class="lim"><small>Inpatient</small><b style="--w: 100%"></b><small>Outpatient</small><b style="--w: 38%"></b><small>Maternity</small><b style="--w: 0%"></b></span>
+                <img class="bcard__photo" src="/img/photo/medical.webp" alt="A father at home with his baby" width="900" height="520" loading="lazy" decoding="async" />
+                <span class="bcard__chips"><b>Inpatient</b><b>Outpatient</b><b>Maternity</b></span>
               </div>
               <ul><li>Principal, spouse, children, staff schemes</li><li>Inpatient, outpatient, dental, optical limits</li><li>Annual renewals for families and SMEs</li></ul>
               <p class="bcard__help">Remembers who's on the cover, so renewals never drop a child.</p></div></div>
@@ -151,8 +187,8 @@
               <h3>Life <em>&amp; savings</em></h3>
               <div class="bcard__more"><div>
               <div class="bcard__art bcard__art--life">
-                <span class="tl"><i class="is-paid"></i><i class="is-paid"></i><i class="is-paid"></i><i class="is-miss"></i><i></i><i></i></span>
-                <span class="grace">30-day grace</span>
+                <img class="bcard__photo" src="/img/photo/life.webp" alt="A father playing outside with his two daughters" width="900" height="520" loading="lazy" decoding="async" />
+                <span class="bcard__chips"><b>30-day grace</b></span>
               </div>
               <ul><li>Education, term, whole life, last expense</li><li>Monthly, quarterly or annual premiums</li><li>Grace periods and revivals</li></ul>
               <p class="bcard__help">Catches the missed premium <em>inside</em> the grace period, not after it.</p></div></div>
@@ -162,8 +198,8 @@
               <h3>WIBA <em>cover</em></h3>
               <div class="bcard__more"><div>
               <div class="bcard__art bcard__art--wiba">
-                <span class="staff" data-staff="14"></span>
-                <span class="pay"><small>Declared payroll</small><b>KES 8.4M</b><small>14 staff</small></span>
+                <img class="bcard__photo" src="/img/photo/wiba.webp" alt="A crew in bright work vests listening to a briefing" width="900" height="520" loading="lazy" decoding="async" />
+                <span class="bcard__chips"><b>14 staff</b><b>KES 8.4M payroll</b></span>
               </div>
               <ul><li>Work injury benefits for every employer client</li><li>Payroll and staff numbers each year</li><li>Premium from declared earnings</li></ul>
               <p class="bcard__help">Asks for the payroll declaration weeks before the cover renews.</p></div></div>
@@ -173,7 +209,7 @@
               <h3>Property <em>cover</em></h3>
               <div class="bcard__more"><div>
               <div class="bcard__art bcard__art--home">
-                <svg viewBox="0 0 160 100" aria-hidden="true"><path d="M20 92h120M34 92V48l46-34 46 34v44M66 92V64h28v28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="56" width="14" height="12" rx="2" fill="currentColor" opacity=".18"/><rect x="102" y="56" width="14" height="12" rx="2" fill="currentColor" opacity=".18"/></svg>
+                <img class="bcard__photo" src="/img/photo/property.webp" alt="A modern white house with a pool" width="900" height="520" loading="lazy" decoding="async" />
                 <span class="bcard__chips"><b>Domestic</b><b>Fire &amp; perils</b><b>Burglary</b></span>
               </div>
               <ul><li>Buildings, contents and stock values</li><li>Locations for every risk</li><li>Business packages for SMEs</li></ul>
@@ -184,7 +220,7 @@
               <h3>Travel <em>&amp; more</em></h3>
               <div class="bcard__more"><div>
               <div class="bcard__art bcard__art--travel">
-                <svg viewBox="0 0 200 80" aria-hidden="true"><path d="M14 60C60 10 140 10 186 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/><circle cx="14" cy="60" r="5" fill="currentColor"/><circle cx="186" cy="50" r="5" fill="currentColor"/></svg>
+                <img class="bcard__photo" src="/img/photo/travel.webp" alt="A passenger plane coming in to land" width="900" height="520" loading="lazy" decoding="async" />
                 <span class="bcard__chips"><b>NBO → DXB</b><b>Liability</b><b>Goods in transit</b></span>
               </div>
               <ul><li>Travel, public liability, goods in transit</li><li>Professional indemnity and more</li><li>Any cover with a start and an end</li></ul>
@@ -220,7 +256,7 @@
               </div>
               <p class="msc__line">Books the valuation<br />before the renewal</p>
             </article>
-            <article class="msc__p" style="--c: #d9a52e">
+            <article class="msc__p" style="--c: #d9a52e; --l: #111">
               <div class="msc__up">
                 <p class="msc__k"><span>Health</span><span>02 / 06</span></p>
                 <h3 class="msc__name">Medical<br />cover</h3>
@@ -292,7 +328,7 @@
               <p class="mq__v"><small>KES</small><span data-mq-v>0</span></p>
               <p class="mq__c">Your commission <b data-mq-c>KES 0</b></p>
             </div>
-            <ol class="compare" data-compare></ol>
+            <div class="compare" data-compare role="group" aria-label="Choose an insurer"></div>
             <p class="fine" data-reveal>Sample rates for illustration. In the app you set your insurers' real rates.</p>
           </div>
           <div class="motor__right">
@@ -311,6 +347,26 @@
       <!-- ═══ 2. PROBLEM: one fortnight, one policy, seven things that happened. The photo that's open walks along the row
            a day at a time while the line underneath counts down: 14 days to go … lapsed, quietly. Then the answer. ═══ -->
       <section class="problem" id="problem" aria-labelledby="problem-title">
+        <!-- phones and tablets: the film, above the designs they have. Nothing loads before the tap -->
+        <div class="film">
+          <header class="film__top">
+            <h2 class="film__t">How a policy quietly lapses</h2>
+            <p>And what happens when Lapse remembers</p>
+            <p class="film__r">0:48</p>
+          </header>
+          <div class="film__screen">
+            <video class="film__v" controls playsinline preload="none" poster="/media/lapse-film.webp" aria-label="The Lapse film, 48 seconds, with voice and music">
+              <source src="/media/lapse-film-720-av1.mp4" type='video/mp4; codecs="av01.0.05M.08, mp4a.40.2"' />
+              <source src="/media/lapse-film-720.mp4" type="video/mp4" />
+              <track kind="captions" src="/media/lapse-film.vtt" srclang="en" label="English" />
+            </video>
+            <button type="button" class="btn btn--light film__play" hidden>
+              <span class="btn__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z" /></svg></span>
+              <span>Play with sound</span>
+            </button>
+          </div>
+        </div>
+
         <!-- phones: the fortnight as a shelf of seven covers (the covers are the photographs below, copied in) -->
         <div class="mshelf">
           <div class="mshelf__note">
@@ -498,50 +554,48 @@
           </div>
         </div>
 
-        <!-- desktop: the fortnight as a case file in four pages: before, due, after, and the same fortnight with
-             Lapse. Each page fills the screen, set like an editorial index: four facts along the top, the film
-             framed in a blurred copy of itself, the story beside it and the countdown under the story. The pages
-             pile up as you scroll. Swap a film by changing data-video (and data-poster, --bgimg) on its figure -->
+        <!-- desktop: the fortnight as a sticky scroll: before, due, after, and the same fortnight with Lapse. The four
+             films scroll past on the left; the row along the top, the story and the countdown stay where they are
+             and change as each film arrives. The frames show the Lapse film (public/media/lapse-film*): the first
+             all of it, with a button for the sound, the others the part that tells their page, from data-from to
+             data-to in seconds; data-cover is the second data-poster was taken at -->
         <div class="cases">
+          <div class="cases__nav">
+            <h2 class="cases__title">How a policy quietly lapses</h2>
+            <p class="cases__jump"><a href="#case-1">Before</a><a href="#case-2">Due</a><a href="#case-3">After</a><a href="#case-4">With Lapse</a></p>
+            <p>KDA 314P · Britam</p>
+            <p class="cases__r" data-page>01 / 04</p>
+          </div>
           <article class="case" id="case-1" data-units="days to go|days to go|days to go|days to go" aria-labelledby="case-1-t">
-            <div class="case__in">
-            <div class="cases__nav">
-              <h2 class="cases__title">How a policy quietly lapses</h2>
-              <p class="cases__jump"><a href="#case-1">Before</a><a href="#case-2">Due</a><a href="#case-3">After</a><a href="#case-4">With Lapse</a></p>
-              <p>KDA 314P · Britam</p>
-              <p class="cases__r" data-page>01 / 04</p>
-            </div>
             <header class="case__meta">
               <h3 id="case-1-t"><span class="case__i">01</span>The renewal notice</h3>
               <p>In the pile</p>
               <p><time datetime="2026-02-28">28 Feb</time></p>
               <p class="cases__r">09:40</p>
             </header>
-            <div class="case__body">
-              <figure class="case__media" data-video="/media/case-1.webm" data-poster="/media/case-1.jpg" style="--bgimg: url('/media/case-1-bg.jpg')">
+              <figure class="case__media" data-from="0" data-to="48" data-cover="1" data-poster="/media/lapse-film.webp" style="--bgimg: url('/media/lapse-film-1-bg.jpg')">
                 <span class="case__bg" aria-hidden="true"></span>
-                <span class="case__screen" aria-hidden="true"></span>
+                <div class="case__screen">
+                <button type="button" class="btn btn--light film__play" hidden>
+                  <span class="btn__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z" /></svg></span>
+                  <span>Play with sound</span>
+                </button>
+                </div>
               </figure>
               <div class="case__side">
                 <p class="case__text">It arrives fourteen days early. Then the week happens: a spreadsheet nobody opens, Ksh 12,500 on M-Pesa with no name, another client’s claim. The notice ends up under all of it.</p>
                 <p class="case__ref">Excel v3 · M-Pesa SFK3XQ7 · claim form, page 1 of 4</p>
                 <p class="case__num"><span class="sr-only">Fourteen days to go, then five.</span><b class="case__roll" aria-hidden="true"><span><i>14</i><i>11</i><i>10</i><i>5</i></span></b> <span data-unit aria-hidden="true">days to go</span></p>
               </div>
-            </div>
-            </div>
-            <i class="case__veil" aria-hidden="true"></i>
           </article>
-          <div class="cases__gap" aria-hidden="true"></div>
           <article class="case is-late" id="case-2" data-units="days to go|due today" aria-labelledby="case-2-t">
-            <div class="case__in">
             <header class="case__meta">
               <h3 id="case-2-t"><span class="case__i">02</span>Cover ends</h3>
               <p>Midnight</p>
               <p><time datetime="2026-03-14">14 Mar</time></p>
               <p class="cases__r">23:59</p>
             </header>
-            <div class="case__body">
-              <figure class="case__media" data-video="/media/case-2.webm" data-poster="/media/case-2.jpg" style="--bgimg: url('/media/case-2-bg.jpg')">
+              <figure class="case__media" data-from="14.417" data-to="19.208" data-cover="14.834" data-poster="/media/lapse-film-2.webp" style="--bgimg: url('/media/lapse-film-2-bg.jpg')">
                 <span class="case__bg" aria-hidden="true"></span>
                 <span class="case__screen" aria-hidden="true"></span>
               </figure>
@@ -550,20 +604,15 @@
                 <p class="case__ref">Renewal premium KES 56,330 · unpaid</p>
                 <p class="case__num"><span class="sr-only">Due today.</span><b class="case__roll" aria-hidden="true"><span><i>5</i><i>0</i></span></b> <span data-unit aria-hidden="true">days to go</span></p>
               </div>
-            </div>
-            </div>
-            <i class="case__veil" aria-hidden="true"></i>
           </article>
           <article class="case is-late" id="case-3" data-units="due today|day late|days late" aria-labelledby="case-3-t">
-            <div class="case__in">
             <header class="case__meta">
               <h3 id="case-3-t"><span class="case__i">03</span>The client</h3>
               <p>Two days late</p>
               <p><time datetime="2026-03-16">16 Mar</time></p>
               <p class="cases__r">08:12</p>
             </header>
-            <div class="case__body">
-              <figure class="case__media" data-video="/media/case-3.webm" data-poster="/media/case-3.jpg" style="--bgimg: url('/media/case-3-bg.jpg')">
+              <figure class="case__media" data-from="5.417" data-to="11.417" data-cover="5.834" data-poster="/media/lapse-film-3.webp" style="--bgimg: url('/media/lapse-film-3-bg.jpg')">
                 <span class="case__bg" aria-hidden="true"></span>
                 <span class="case__screen" aria-hidden="true"></span>
               </figure>
@@ -572,20 +621,15 @@
                 <p class="case__ref">WhatsApp · KDA 314P</p>
                 <p class="case__num"><span class="sr-only">Two days late.</span><b class="case__roll" aria-hidden="true"><span><i>0</i><i>1</i><i>2</i></span></b> <span data-unit aria-hidden="true">due today</span></p>
               </div>
-            </div>
-            </div>
-            <i class="case__veil" aria-hidden="true"></i>
           </article>
           <article class="case case--lapse" id="case-4" aria-labelledby="case-4-t">
-            <div class="case__in">
             <header class="case__meta">
               <h3 id="case-4-t"><span class="case__i">04</span>Lapse rings first</h3>
               <p>The same fortnight, with Lapse</p>
               <p>28 Feb – 11 Mar</p>
               <p class="cases__r">3 days early</p>
             </header>
-            <div class="case__body">
-              <figure class="case__media" data-video="/media/case-4.webm" data-poster="/media/case-4.jpg" style="--bgimg: url('/media/case-4-bg.jpg')">
+              <figure class="case__media" data-from="20.417" data-to="48" data-cover="21.042" data-poster="/media/lapse-film-4.webp" style="--bgimg: url('/media/lapse-film-4-bg.jpg')">
                 <span class="case__bg" aria-hidden="true"></span>
                 <span class="case__screen" aria-hidden="true"></span>
               </figure>
@@ -594,9 +638,6 @@
                 <p class="case__ref">What you did: read one message, pressed send.<br />What didn’t happen: the call on the 16th.</p>
                 <p class="case__num case__num--lapse"><span class="sr-only">KES 5,604 commission, booked</span><b aria-hidden="true" data-odo>5,604</b> <span aria-hidden="true">KES booked</span></p>
               </div>
-            </div>
-            </div>
-            <i class="case__veil" aria-hidden="true"></i>
           </article>
         </div>
 
@@ -673,11 +714,10 @@
               <defs>
                 <linearGradient id="mwl-fill" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#8d5737" /><stop offset="0.55" stop-color="#6b3d22" /><stop offset="1" stop-color="#4b2915" /></linearGradient>
                 <radialGradient id="mwl-light" cx="0.22" cy="0.1" r="0.9"><stop offset="0" stop-color="#fff" stop-opacity="0.2" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
-                <filter id="mwl-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="7" /><feColorMatrix values="0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 0 0.02  0 0 0 0.7 0" /><feComposite in2="SourceGraphic" operator="in" /></filter>
                 <clipPath id="mwl-shape"><path d="M0 26Q0 6 20 6C108 6 118 44 175 44C232 44 242 6 330 6Q350 6 350 26V150Q350 172 328 172H22Q0 172 0 150Z" /></clipPath>
               </defs>
               <path d="M0 26Q0 6 20 6C108 6 118 44 175 44C232 44 242 6 330 6Q350 6 350 26V150Q350 172 328 172H22Q0 172 0 150Z" fill="url(#mwl-fill)" />
-              <g clip-path="url(#mwl-shape)"><rect width="350" height="172" fill="#000" filter="url(#mwl-grain)" opacity="0.55" /><rect width="350" height="172" fill="url(#mwl-light)" /></g>
+              <g clip-path="url(#mwl-shape)"><g opacity="0.55"><image href="/img/grain.webp" width="175" height="172" /><image href="/img/grain.webp" x="175" width="175" height="172" /></g><rect width="350" height="172" fill="url(#mwl-light)" /></g>
               <path d="M10 29Q10 15 24 15C108 15 120 53 175 53C230 53 242 15 326 15Q340 15 340 29V148Q340 162 326 162H24Q10 162 10 148Z" fill="none" stroke="#dcb68c" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="5 4" />
               <path d="M2 24Q2 8 20 8C108 8 118 46 175 46C232 46 242 8 330 8Q348 8 348 24" fill="none" stroke="#fff" stroke-opacity="0.16" stroke-width="1.5" />
             </svg>
@@ -719,9 +759,9 @@
       <section class="lang" id="lang" aria-labelledby="lang-title">
         <div class="lang__pin">
           <div class="lang__left">
-            <div class="lang__pills" role="tablist" aria-label="Language">
-              <button type="button" class="lpill is-on" data-l="sw">Kiswahili</button>
-              <button type="button" class="lpill" data-l="en">English</button>
+            <div class="lang__pills" role="group" aria-label="Language">
+              <button type="button" class="lpill is-on" aria-pressed="true" data-l="sw">Kiswahili</button>
+              <button type="button" class="lpill" aria-pressed="false" data-l="en">English</button>
             </div>
             <div class="lang__spec">
               <p>Drafted in English<br />or Kiswahili,<br />in your voice</p>
@@ -748,7 +788,7 @@
             <div class="phone__screen">
               <div class="phone__ui">
                 <p class="phone__status" aria-hidden="true"><b>9:41</b><i class="phone__island"></i><span><i></i><i></i><i></i></span></p>
-                <div class="phone__top"><span class="avatar">G</span><span><b>Grace</b><small>online</small></span><span class="phone__lang" data-plang>SW</span></div>
+                <div class="phone__top"><span class="avatar"><img src="/img/photo/grace.webp" alt="" width="120" height="120" loading="lazy" decoding="async" /></span><span><b>Grace</b><small>online</small></span><span class="phone__lang" data-plang>SW</span></div>
                 <div class="phone__chat">
                   <p class="day">Today</p>
                   <div class="pcard">
@@ -811,11 +851,11 @@
             <ol class="arch__row">
               <li class="art art--life">
                 <p class="art__cap">Old Mutual — grace ends in 3 days</p>
-                <div class="art__img"><span class="art__k">Call Brian</span><b class="art__big">3</b><span class="art__s">days of grace left</span><span class="art__dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="miss"></i><i></i><i></i></span></div>
+                <div class="art__img"><img class="art__photo" src="/img/photo/am-life.webp" alt="Brian Otieno, smiling in a blue suit" width="640" height="960" loading="lazy" decoding="async" /><span class="art__k">Call Brian</span><b class="art__big">3</b><span class="art__s">days of grace left</span><span class="art__dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="miss"></i><i></i><i></i></span></div>
                 <span class="art__stamp">Done</span>
               </li>
               <li class="art art--cert">
-                <div class="art__img"><span class="art__k">Certificate of insurance</span><span class="plate">KDB 660T</span><span class="art__s">Renewed Saturday · issue it today</span><i class="art__seal">OM</i></div>
+                <div class="art__img"><img class="art__photo" src="/img/photo/am-cert.webp" alt="A hand holding out a car key" width="512" height="683" loading="lazy" decoding="async" /><span class="art__k">Certificate of insurance</span><span class="plate">KDB 660T</span><span class="art__s">Renewed Saturday · issue it today</span></div>
                 <p class="art__cap">Njeri Mwangi — issue the certificate</p>
                 <span class="art__stamp">Done</span>
               </li>
@@ -823,20 +863,20 @@
                 <p class="art__cap">CIC — renews in 12 days, last valued 11 months ago</p>
                 <div class="art__img">
                   <span class="art__k">Book a valuation · KDJ 221B</span>
-                  <svg viewBox="0 0 220 90" aria-hidden="true"><path d="M18 64h184M30 64V50l18-22c3-4 7-6 12-6h70c6 0 11 2 15 6l22 22 24 6v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="66" r="12" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="164" cy="66" r="12" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+                  <img class="art__photo" src="/img/photo/am-val.webp" alt="A mechanic checking the engine of a car" width="758" height="681" loading="lazy" decoding="async" />
                   <b class="art__big">11<small>mo</small></b>
                   <span class="art__s">since the last valuation</span>
                 </div>
                 <span class="art__stamp">Done</span>
               </li>
               <li class="art art--wiba">
-                <div class="art__img"><span class="art__k">Ask for the payroll</span><span class="art__staff"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="art__mid">KES 8.4M</b><span class="art__s">14 staff · declared earnings</span></div>
+                <div class="art__img"><img class="art__photo" src="/img/photo/am-wiba.webp" alt="A man at work in a hardware workshop" width="700" height="930" loading="lazy" decoding="async" /><span class="art__k">Ask for the payroll</span><b class="art__mid">KES 8.4M</b><span class="art__s">14 staff · declared earnings</span></div>
                 <p class="art__cap">Baraka Hardware — WIBA renews on payroll</p>
                 <span class="art__stamp">Done</span>
               </li>
               <li class="art art--comm">
                 <p class="art__cap">ICEA LION — 2 commissions unpaid</p>
-                <div class="art__img"><span class="art__k">Chase</span><b class="art__mid">KES 29,800</b><span class="art__bars"><i style="--h: 40%"></i><i style="--h: 65%"></i><i style="--h: 100%"></i></span><span class="art__s">The oldest has waited 95 days</span></div>
+                <div class="art__img"><img class="art__photo" src="/img/photo/am-comm.webp" alt="An agent going through her figures on a laptop" width="720" height="1000" loading="lazy" decoding="async" /><span class="art__k">Chase</span><b class="art__mid">KES 29,800</b><span class="art__s">The oldest has waited 95 days</span></div>
                 <span class="art__stamp">Done</span>
               </li>
             </ol>
@@ -859,7 +899,7 @@
               <div class="mday__card">
                 <p class="mday__when">6:30 – 6:45 AM · Old Mutual</p>
                 <h3>Call about the education plan</h3>
-                <p class="mday__who"><span class="mday__av">BO</span><span><b>Brian Otieno</b><small>Grace period ends in 3 days</small></span></p>
+                <p class="mday__who"><span class="mday__av"><img src="/img/photo/brian.webp" alt="" width="120" height="120" loading="lazy" decoding="async" /></span><span><b>Brian Otieno</b><small>Grace period ends in 3 days</small></span></p>
                 <span class="mday__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></svg><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
               </div>
             </li>
@@ -868,7 +908,7 @@
               <div class="mday__card">
                 <p class="mday__when">8:00 – 8:15 AM · Old Mutual</p>
                 <h3>Issue the motor certificate</h3>
-                <p class="mday__who"><span class="mday__av">NM</span><span><b>Njeri Mwangi</b><small>KDB 660T · renewed Saturday</small></span></p>
+                <p class="mday__who"><span class="mday__av"><img src="/img/photo/njeri.webp" alt="" width="120" height="120" loading="lazy" decoding="async" /></span><span><b>Njeri Mwangi</b><small>KDB 660T · renewed Saturday</small></span></p>
                 <span class="mday__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></svg><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
               </div>
             </li>
@@ -877,7 +917,7 @@
               <div class="mday__card">
                 <p class="mday__when">9:30 – 10:00 AM · CIC</p>
                 <h3>Book a valuation before renewing</h3>
-                <p class="mday__who"><span class="mday__av">AO</span><span><b>Achieng Odhiambo</b><small>KDJ 221B · valued 11 months ago</small></span></p>
+                <p class="mday__who"><span class="mday__av"><img src="/img/photo/achieng.webp" alt="" width="120" height="120" loading="lazy" decoding="async" /></span><span><b>Achieng Odhiambo</b><small>KDJ 221B · valued 11 months ago</small></span></p>
                 <span class="mday__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></svg><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
               </div>
             </li>
@@ -886,7 +926,7 @@
               <div class="mday__card">
                 <p class="mday__when">11:00 – 11:15 AM · CIC</p>
                 <h3>Ask for this year’s payroll</h3>
-                <p class="mday__who"><span class="mday__av">BH</span><span><b>Baraka Hardware</b><small>WIBA · 14 staff · KES 8.4M</small></span></p>
+                <p class="mday__who"><span class="mday__av"><img src="/img/photo/baraka.webp" alt="" width="120" height="120" loading="lazy" decoding="async" /></span><span><b>Baraka Hardware</b><small>WIBA · 14 staff · KES 8.4M</small></span></p>
                 <span class="mday__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></svg><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
               </div>
             </li>
@@ -1028,23 +1068,14 @@
             </button>
             <div class="vol__book" id="vol-01">
               <div class="vol__cover">
+                <img src="/img/photo/v01.webp" alt="" width="520" height="722" loading="lazy" decoding="async" />
                 <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="300" height="400" fill="#c9862b" />
                   <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
                   <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 01</text>
-                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".45" />
                   <text x="150" y="132" font-size="70" font-weight="800" fill="#fbf6ea" text-anchor="middle" letter-spacing="-3" opacity="1">06:00</text>
-<line x1="67.3" y1="231.9" x2="50.4" y2="225.7" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
-<line x1="86.0" y1="201.6" x2="72.9" y2="189.3" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
-<line x1="115.1" y1="181.2" x2="107.9" y2="164.7" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
-<line x1="149.8" y1="174.0" x2="149.8" y2="156.0" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
-<line x1="184.7" y1="181.1" x2="191.8" y2="164.6" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
-<line x1="213.8" y1="201.4" x2="226.9" y2="189.0" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
-<line x1="232.6" y1="231.6" x2="249.5" y2="225.4" stroke="#ffe2a0" stroke-width="5" stroke-linecap="round" />
-<path d="M76 262 A74 74 0 0 1 224 262 Z" fill="#ffe2a0" />
-<line x1="24" y1="262" x2="276" y2="262" stroke="#fbf6ea" stroke-width="2.5" />
-<line x1="60" y1="280" x2="240" y2="280" stroke="#fbf6ea" stroke-width="1.5" opacity=".5" />
-                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">The Morning</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">List</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">The Morning</text>
+                  <text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">List</text>
                 </svg>
               </div>
               <div class="vol__info">
@@ -1061,56 +1092,15 @@
             </button>
             <div class="vol__book" id="vol-02">
               <div class="vol__cover">
+                <img src="/img/photo/v02.webp" alt="" width="520" height="722" loading="lazy" decoding="async" />
                 <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="300" height="400" fill="#efe5d3" />
-                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
-                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#141414" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 02</text>
-                  <line x1="24" y1="46" x2="276" y2="46" stroke="#141414" stroke-opacity=".35" />
-                  <text class="m" x="42" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">M</text>
-<text class="m" x="78" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">T</text>
-<text class="m" x="114" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">W</text>
-<text class="m" x="150" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">T</text>
-<text class="m" x="186" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">F</text>
-<text class="m" x="222" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">S</text>
-<text class="m" x="258" y="86" font-size="11" font-weight="700" fill="#141414" text-anchor="middle" letter-spacing="0" opacity="0.6">S</text>
-<rect x="27" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="63" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="99" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="135" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="171" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="207" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="243" y="96" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="27" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="63" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="99" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="135" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="171" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="207" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="243" y="132" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="27" y="168" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="63" y="168" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="99" y="168" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="135" y="168" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="171" y="168" width="30" height="30" rx="5" fill="#ee4423" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="207" y="168" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="243" y="168" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="27" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="63" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="99" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="135" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="171" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="207" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="243" y="204" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="27" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="63" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="99" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="135" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="171" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="207" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<rect x="243" y="240" width="30" height="30" rx="5" fill="none" stroke="#141414" stroke-opacity=".35" stroke-width="1.4" />
-<ellipse cx="186" cy="183" rx="27" ry="23" fill="none" stroke="#ee4423" stroke-width="2.4" transform="rotate(-8 186 183)" />
-<text class="m" x="24" y="300" font-size="12" font-weight="700" fill="#ee4423" text-anchor="start" letter-spacing="1" opacity="1">RENEWS IN 7 DAYS</text>
-                  <text x="24" y="312" font-size="28" font-weight="800" fill="#141414" text-anchor="start" letter-spacing="-1" opacity="1">Renewals</text><text x="24" y="342" font-size="28" font-weight="800" fill="#141414" text-anchor="start" letter-spacing="-1" opacity="1">Before They</text><text x="24" y="372" font-size="28" font-weight="800" fill="#141414" text-anchor="start" letter-spacing="-1" opacity="1">Slip</text>
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 02</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".45" />
+                  <text class="m" x="24" y="270" font-size="12" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="1">RENEWS IN 7 DAYS</text>
+                  <text x="24" y="312" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Renewals</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Before They</text>
+                  <text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Slip</text>
                 </svg>
               </div>
               <div class="vol__info">
@@ -1127,15 +1117,15 @@
             </button>
             <div class="vol__book" id="vol-03">
               <div class="vol__cover">
+                <img src="/img/photo/v03.webp" alt="" width="520" height="722" loading="lazy" decoding="async" />
                 <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="300" height="400" fill="#3567a6" />
                   <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
                   <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 03</text>
-                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".45" />
                   <text x="24" y="124" font-size="58" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-2" opacity="1">13 MO</text>
-<text class="m" x="24" y="148" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.75">SINCE THE LAST VALUATION</text>
-<g transform="translate(24 176) scale(1.15)" fill="none" stroke="#fbf6ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 64h184M30 64V50l18-22c3-4 7-6 12-6h70c6 0 11 2 15 6l22 22 24 6v8" /><circle cx="62" cy="66" r="12" fill="#3567a6" /><circle cx="164" cy="66" r="12" fill="#3567a6" /></g>
-                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Valuations</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">On Time</text>
+                  <text class="m" x="24" y="148" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.75">SINCE THE LAST VALUATION</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Valuations</text>
+                  <text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">On Time</text>
                 </svg>
               </div>
               <div class="vol__info">
@@ -1152,23 +1142,14 @@
             </button>
             <div class="vol__book" id="vol-04">
               <div class="vol__cover">
+                <img src="/img/photo/v04.webp" alt="" width="520" height="722" loading="lazy" decoding="async" />
                 <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="300" height="400" fill="#2a817c" />
                   <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
                   <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 04</text>
-                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
-                  <rect x="24" y="92" width="252" height="26" rx="4" fill="none" stroke="#fbf6ea" stroke-opacity="0.55" stroke-width="1.6" />
-<text class="m" x="34" y="109" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="1">BRITAM</text>
-<rect x="24" y="134" width="222" height="26" rx="4" fill="none" stroke="#fbf6ea" stroke-opacity="0.55" stroke-width="1.6" />
-<text class="m" x="34" y="151" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="1">ICEA</text>
-<rect x="24" y="176" width="238" height="26" rx="4" fill="none" stroke="#fbf6ea" stroke-opacity="0.55" stroke-width="1.6" />
-<text class="m" x="34" y="193" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="1">JUBILEE</text>
-<rect x="24" y="218" width="198" height="26" rx="4" fill="none" stroke="#fbf6ea" stroke-opacity="0.55" stroke-width="1.6" />
-<text class="m" x="34" y="235" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="1">CIC</text>
-<rect x="24" y="260" width="160" height="26" rx="4" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<text class="m" x="34" y="277" font-size="11" font-weight="700" fill="#2a817c" text-anchor="start" letter-spacing="1" opacity="1">APA</text>
-<text class="m" x="194" y="277" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="1">BEST PRICE</text>
-                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Five Insurers,</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">One Quote</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".45" />
+                  <text class="m" x="24" y="300" font-size="10.5" font-weight="700" fill="#fbf6ea" letter-spacing="0.4" opacity="0.85">BRITAM · ICEA · JUBILEE · CIC · APA</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Five Insurers,</text>
+                  <text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">One Quote</text>
                 </svg>
               </div>
               <div class="vol__info">
@@ -1185,16 +1166,14 @@
             </button>
             <div class="vol__book" id="vol-05">
               <div class="vol__cover">
+                <img src="/img/photo/v05.webp" alt="" width="520" height="722" loading="lazy" decoding="async" />
                 <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="300" height="400" fill="#b5487a" />
                   <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
                   <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 05</text>
-                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
-                  <rect x="24" y="96" width="196" height="74" rx="24" fill="#fbf6ea" /><path d="M48 166 L40 188 L70 168 Z" fill="#fbf6ea" />
-<text x="46" y="145" font-size="36" font-weight="800" fill="#5a1f3b" text-anchor="start" letter-spacing="-1.5" opacity="1">Habari</text>
-<rect x="86" y="200" width="190" height="74" rx="24" fill="#5a1f3b" /><path d="M252 270 L262 292 L232 272 Z" fill="#5a1f3b" />
-<text x="112" y="249" font-size="36" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1.5" opacity="1">Hi.</text>
-                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Habari, In</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Your Voice</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".45" />
+                  <text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#fbf6ea" letter-spacing="1" opacity="0.85">HABARI · HI.</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Habari, In</text>
+                  <text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Your Voice</text>
                 </svg>
               </div>
               <div class="vol__info">
@@ -1211,19 +1190,14 @@
             </button>
             <div class="vol__book" id="vol-06">
               <div class="vol__cover">
+                <img src="/img/photo/v06.webp" alt="" width="520" height="722" loading="lazy" decoding="async" />
                 <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="300" height="400" fill="#1f7a4d" />
                   <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
                   <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 06</text>
-                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".45" />
                   <text x="24" y="128" font-size="66" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-3" opacity="1">KES</text>
-<rect x="78" y="272" width="144" height="13" fill="#cfae6a" /><ellipse cx="150" cy="285" rx="72" ry="15" fill="#cfae6a" /><ellipse cx="150" cy="272" rx="72" ry="15" fill="#f1dfae" stroke="#b9934e" stroke-width="1.2" />
-<rect x="78" y="253" width="144" height="13" fill="#cfae6a" /><ellipse cx="150" cy="266" rx="72" ry="15" fill="#cfae6a" /><ellipse cx="150" cy="253" rx="72" ry="15" fill="#f1dfae" stroke="#b9934e" stroke-width="1.2" />
-<rect x="78" y="234" width="144" height="13" fill="#cfae6a" /><ellipse cx="150" cy="247" rx="72" ry="15" fill="#cfae6a" /><ellipse cx="150" cy="234" rx="72" ry="15" fill="#f1dfae" stroke="#b9934e" stroke-width="1.2" />
-<rect x="78" y="215" width="144" height="13" fill="#cfae6a" /><ellipse cx="150" cy="228" rx="72" ry="15" fill="#cfae6a" /><ellipse cx="150" cy="215" rx="72" ry="15" fill="#f1dfae" stroke="#b9934e" stroke-width="1.2" />
-<rect x="78" y="196" width="144" height="13" fill="#cfae6a" /><ellipse cx="150" cy="209" rx="72" ry="15" fill="#cfae6a" /><ellipse cx="150" cy="196" rx="72" ry="15" fill="#f1dfae" stroke="#b9934e" stroke-width="1.2" />
-<rect x="78" y="177" width="144" height="13" fill="#cfae6a" /><ellipse cx="150" cy="190" rx="72" ry="15" fill="#cfae6a" /><ellipse cx="150" cy="177" rx="72" ry="15" fill="#f1dfae" stroke="#b9934e" stroke-width="1.2" />
-                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Commission,</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Counted</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Commission,</text>
+                  <text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Counted</text>
                 </svg>
               </div>
               <div class="vol__info">
@@ -1240,33 +1214,14 @@
             </button>
             <div class="vol__book" id="vol-07">
               <div class="vol__cover">
+                <img src="/img/photo/v07.webp" alt="" width="520" height="722" loading="lazy" decoding="async" />
                 <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="300" height="400" fill="#1b1b1a" />
                   <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
                   <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 07</text>
-                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
-                  <circle cx="54" cy="104" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="102" cy="104" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="150" cy="104" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="198" cy="104" r="13" fill="#ffd27a" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="246" cy="104" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="54" cy="150" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="102" cy="150" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="150" cy="150" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="198" cy="150" r="13" fill="#ffd27a" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="246" cy="150" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="54" cy="196" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="102" cy="196" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="150" cy="196" r="13" fill="#ffd27a" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="198" cy="196" r="13" fill="#fbf6ea" stroke="#fbf6ea" stroke-opacity="1" stroke-width="1.6" />
-<circle cx="246" cy="196" r="13" fill="none" stroke="#fbf6ea" stroke-opacity="0.4" stroke-width="1.6" />
-<circle cx="54" cy="242" r="13" fill="none" stroke="#fbf6ea" stroke-opacity="0.4" stroke-width="1.6" />
-<circle cx="102" cy="242" r="13" fill="none" stroke="#fbf6ea" stroke-opacity="0.4" stroke-width="1.6" />
-<circle cx="150" cy="242" r="13" fill="none" stroke="#fbf6ea" stroke-opacity="0.4" stroke-width="1.6" />
-<circle cx="198" cy="242" r="13" fill="none" stroke="#fbf6ea" stroke-opacity="0.4" stroke-width="1.6" />
-<circle cx="246" cy="242" r="13" fill="none" stroke="#fbf6ea" stroke-opacity="0.4" stroke-width="1.6" />
-<text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.8">14 STAFF · KES 8.4M PAYROLL</text>
-                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">WIBA Without</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">the Panic</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".45" />
+                  <text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.8">14 STAFF · KES 8.4M PAYROLL</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">WIBA Without</text>
+                  <text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">the Panic</text>
                 </svg>
               </div>
               <div class="vol__info">
@@ -1283,19 +1238,14 @@
             </button>
             <div class="vol__book" id="vol-08">
               <div class="vol__cover">
+                <img src="/img/photo/v08.webp" alt="" width="520" height="722" loading="lazy" decoding="async" />
                 <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="300" height="400" fill="#ecc9bd" />
-                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
-                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#141414" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 08</text>
-                  <line x1="24" y1="46" x2="276" y2="46" stroke="#141414" stroke-opacity=".35" />
-                  <circle cx="104" cy="186" r="54" fill="#ffffff" stroke="#141414" stroke-opacity=".12" stroke-width="1.5" />
-<text x="104" y="195" font-size="26" font-weight="800" fill="#141414" text-anchor="middle" letter-spacing="-1" opacity="1">WK</text>
-<circle cx="196" cy="186" r="54" fill="#f6dcd4" stroke="#141414" stroke-opacity=".12" stroke-width="1.5" />
-<text x="196" y="195" font-size="26" font-weight="800" fill="#141414" text-anchor="middle" letter-spacing="-1" opacity="1">ZK</text>
-<circle cx="150" cy="150" r="54" fill="#fff6f1" stroke="#141414" stroke-opacity=".12" stroke-width="1.5" />
-<text x="150" y="159" font-size="26" font-weight="800" fill="#141414" text-anchor="middle" letter-spacing="-1" opacity="1">PK</text>
-<text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#141414" text-anchor="start" letter-spacing="1" opacity="0.7">3 MEMBERS · INPATIENT KES 2M</text>
-                  <text x="24" y="342" font-size="28" font-weight="800" fill="#141414" text-anchor="start" letter-spacing="-1" opacity="1">The Family</text><text x="24" y="372" font-size="28" font-weight="800" fill="#141414" text-anchor="start" letter-spacing="-1" opacity="1">File</text>
+                  <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
+                  <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 08</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".45" />
+                  <text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.7">3 MEMBERS · INPATIENT KES 2M</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">The Family</text>
+                  <text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">File</text>
                 </svg>
               </div>
               <div class="vol__info">
@@ -1312,31 +1262,14 @@
             </button>
             <div class="vol__book" id="vol-09">
               <div class="vol__cover">
+                <img src="/img/photo/v09.webp" alt="" width="520" height="722" loading="lazy" decoding="async" />
                 <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="300" height="400" fill="#6f8aa3" />
                   <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
                   <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 09</text>
-                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
-                  <rect x="24" y="96" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.25" />
-<rect x="24" y="96" width="30" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
-<rect x="24" y="122" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.33" />
-<rect x="24" y="122" width="47" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
-<rect x="24" y="148" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.41000000000000003" />
-<rect x="24" y="148" width="64" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
-<rect x="24" y="174" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.25" />
-<rect x="24" y="174" width="31" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
-<rect x="24" y="200" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.33" />
-<rect x="24" y="200" width="48" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
-<rect x="24" y="226" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.41000000000000003" />
-<rect x="24" y="226" width="65" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
-<rect x="24" y="252" width="104" height="12" rx="2" fill="#fbf6ea" opacity="0.25" />
-<rect x="24" y="252" width="32" height="12" rx="2" fill="#fbf6ea" opacity=".55" />
-<path d="M140 178 H170 M160 168 L171 178 L160 188" fill="none" stroke="#fbf6ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-<rect x="184" y="104" width="92" height="46" rx="8" fill="#fbf6ea" /><circle cx="200" cy="127" r="8" fill="#6f8aa3" /><rect x="214" y="119" width="48" height="6" rx="3" fill="#6f8aa3" opacity=".7" /><rect x="214" y="130" width="32" height="5" rx="2.5" fill="#6f8aa3" opacity=".4" />
-<rect x="184" y="162" width="92" height="46" rx="8" fill="#fbf6ea" /><circle cx="200" cy="185" r="8" fill="#6f8aa3" /><rect x="214" y="177" width="48" height="6" rx="3" fill="#6f8aa3" opacity=".7" /><rect x="214" y="188" width="32" height="5" rx="2.5" fill="#6f8aa3" opacity=".4" />
-<rect x="184" y="220" width="92" height="46" rx="8" fill="#fbf6ea" /><circle cx="200" cy="243" r="8" fill="#6f8aa3" /><rect x="214" y="235" width="48" height="6" rx="3" fill="#6f8aa3" opacity=".7" /><rect x="214" y="246" width="32" height="5" rx="2.5" fill="#6f8aa3" opacity=".4" />
-<text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.8">EXCEL · CSV · SHEETS</text>
-                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Your Book,</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Imported</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".45" />
+                  <text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.8">EXCEL · CSV · SHEETS</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Your Book,</text>
+                  <text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Imported</text>
                 </svg>
               </div>
               <div class="vol__info">
@@ -1353,16 +1286,14 @@
             </button>
             <div class="vol__book" id="vol-10">
               <div class="vol__cover">
+                <img src="/img/photo/v10.webp" alt="" width="520" height="722" loading="lazy" decoding="async" />
                 <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="300" height="400" fill="#3a3a38" />
                   <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
                   <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 10</text>
-                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
-                  <path d="M110 172 V140 a40 40 0 0 1 80 0 V172" fill="none" stroke="#fbf6ea" stroke-width="14" stroke-linecap="round" />
-<rect x="84" y="166" width="132" height="106" rx="16" fill="#fbf6ea" />
-<circle cx="150" cy="208" r="12" fill="#3a3a38" /><rect x="145.5" y="210" width="9" height="28" rx="3" fill="#3a3a38" />
-<text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.8">STAYS ON YOUR DEVICE</text>
-                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Private by</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Default</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".45" />
+                  <text class="m" x="24" y="300" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="1" opacity="0.8">STAYS ON YOUR DEVICE</text>
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Private by</text>
+                  <text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Default</text>
                 </svg>
               </div>
               <div class="vol__info">
@@ -1379,14 +1310,13 @@
             </button>
             <div class="vol__book" id="vol-11">
               <div class="vol__cover">
+                <img src="/img/photo/v11.webp" alt="" width="520" height="722" loading="lazy" decoding="async" />
                 <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="300" height="400" fill="#ee4423" />
                   <text class="m" x="24" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="start" letter-spacing="2" opacity="0.8">LAPSE PRESS</text>
                   <text class="m" x="276" y="34" font-size="11" font-weight="700" fill="#fbf6ea" text-anchor="end" letter-spacing="2" opacity="0.8">VOL. 11</text>
-                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".35" />
-                  <circle cx="150" cy="186" r="84" fill="#fbf6ea" />
-<path d="M114 186 H184 M158 160 L185 186 L158 212" fill="none" stroke="#ee4423" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
-                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Open Your</text><text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Desk</text>
+                  <line x1="24" y1="46" x2="276" y2="46" stroke="#fbf6ea" stroke-opacity=".45" />
+                  <text x="24" y="342" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Open Your</text>
+                  <text x="24" y="372" font-size="28" font-weight="800" fill="#fbf6ea" text-anchor="start" letter-spacing="-1" opacity="1">Desk</text>
                 </svg>
               </div>
               <div class="vol__info">

@@ -5,6 +5,7 @@ import '@fontsource-variable/fraunces/opsz-italic.css';
 import './site.css';
 import './mobile.css';
 import './cases.css';
+import './photos.css';
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -95,7 +96,6 @@ if (!reduce) {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => {
     lenis.raf(t * 1000);
-    ScrollTrigger.update();
   });
   gsap.ticker.lagSmoothing(0);
   lenis.stop();
@@ -122,7 +122,6 @@ const hdr = $('.hdr');
 let lastY = 0;
 const onScroll = () => {
   const y = window.scrollY;
-  document.documentElement.style.setProperty('--ann', `${Math.max(0, 34 - y)}px`);
   hdr.classList.toggle('is-solid', y > 40);
   hdr.classList.toggle('is-hidden', y > lastY + 2 && y > 400);
   if (y < lastY - 2) hdr.classList.remove('is-hidden');
@@ -287,15 +286,20 @@ const marquees = $$('[data-marquee]').map((m) => {
   const track = $('.marquee__track', m);
   const group = $('.marquee__group', m);
   for (let k = 0; k < 3; k++) track.append(group.cloneNode(true));
-  return { m, track, group, x: 0, speed: Number(m.dataset.speed || 0.5), dir: Number(m.dataset.dir || 1), w: 0 };
+  return { m, track, group, on: false, x: 0, speed: Number(m.dataset.speed || 0.5), dir: Number(m.dataset.dir || 1), w: 0 };
 });
 const measureMarquees = () => marquees.forEach((q) => (q.w = q.group.offsetWidth));
+// they only drift while they're on screen; so do the page's endless little animations (.is-away pauses them, site.css)
+const drift = new IntersectionObserver((es) => es.forEach((e) => (marquees.find((q) => q.m === e.target).on = e.isIntersecting)), { rootMargin: '80px 0px' });
+marquees.forEach((q) => drift.observe(q.m));
+const away = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-away', !e.isIntersecting)), { rootMargin: '80px 0px' });
+$$('main > section, .ftr').forEach((s) => away.observe(s));
 let flow = 1;
 gsap.ticker.add(() => {
   const v = lenis ? lenis.velocity : 0;
   if (Math.abs(v) > 0.2) flow = Math.sign(v);
   marquees.forEach((q) => {
-    if (!q.w) return;
+    if (!q.w || !q.on) return;
     q.x -= (q.speed + Math.min(Math.abs(v) * 0.35, 14)) * q.dir * flow;
     if (q.x <= -q.w) q.x += q.w;
     if (q.x > 0) q.x -= q.w;
@@ -381,6 +385,7 @@ const fill = (f) => {
     else if (map[k] !== undefined) el.textContent = map[k];
   });
   coverEl.style.setProperty('--c', CLS[f.cls]);
+  coverEl.style.setProperty('--photo', `url('/img/photo/${f.cls}.webp')`);
 };
 
 let busy = null;
@@ -853,11 +858,11 @@ $('[data-total]').dataset.amt = best.total;
 $('[data-comm]').dataset.amt = best.commission;
 const maxQ = quotes[quotes.length - 1].total;
 $('[data-compare]').innerHTML = quotes
-  .map((q, i) => `<li class="${i === 0 ? 'is-best' : ''}"><i class="compare__ab" aria-hidden="true">${abbr(nameOf(q.insurerId))}</i><span>${nameOf(q.insurerId)}${i === 0 ? '<small>Best price</small>' : ''}</span><span class="compare__bar"><i style="--w:${(q.total / maxQ) * 100}%"></i></span><b data-amt="${q.total}">KES 0</b></li>`)
+  .map((q, i) => `<div class="cmp${i === 0 ? ' is-best' : ''}"><i class="compare__ab" aria-hidden="true">${abbr(nameOf(q.insurerId))}</i><span>${nameOf(q.insurerId)}${i === 0 ? '<small>Best price</small>' : ''}</span><span class="compare__bar"><i style="--w:${(q.total / maxQ) * 100}%"></i></span><b data-amt="${q.total}">KES 0</b></div>`)
   .join('');
 const setAmt = (el, k) => (el.textContent = kes(Number(el.dataset.amt) * k));
 // tap an insurer: its quote goes on the receipt, line by line
-const cmpRows = $$('[data-compare] li');
+const cmpRows = $$('[data-compare] .cmp');
 const showQuote = (q) => {
   $('[data-best-name]').textContent = nameOf(q.insurerId);
   const all = [
@@ -1123,7 +1128,7 @@ $$('[data-l]').forEach((b) =>
   b.addEventListener('click', () => {
     if (b.dataset.l === lang && played) return;
     lang = b.dataset.l;
-    $$('[data-l]').forEach((x) => x.classList.toggle('is-on', x === b));
+    $$('[data-l]').forEach((x) => (x.classList.toggle('is-on', x === b), x.setAttribute('aria-pressed', String(x === b))));
     played = true;
     play();
   })
@@ -1546,7 +1551,7 @@ $$('[data-odo]').forEach((el) => {
     tiles.forEach((t, i) => {
       const li = document.createElement('li');
       li.dataset.ph = DAY[i].ph;
-      li.innerHTML = `<button type="button" class="mshelf__b" aria-label="${DAY[i].d}: ${DAY[i].t}"><span class="mshelf__cv"></span></button>`;
+      li.innerHTML = `<button type="button" class="mshelf__b" aria-label="${DAY[i].d}: ${DAY[i].t}"><span class="mshelf__cv" aria-hidden="true"></span></button>`;
       $('.mshelf__cv', li).append($('.tls', t).cloneNode(true));
       books.append(li);
     });
@@ -1612,131 +1617,199 @@ $$('[data-odo]').forEach((el) => {
   }
 }
 
-/* ═══════════ desktop: /02 as a case file in four pages ═══════════
-   Before, due, after, and the same fortnight with Lapse. Each page is a screen of its own, its film framed
-   in a blurred copy of itself; the pages pile up as you scroll, like files on a desk. When a page arrives
-   its countdown rolls: 14 → 5 days to go, 5 → 0 due today, 0 → 2 days late; then the commission */
+/* ═══════════ desktop: /02 as a sticky scroll ═══════════
+   Before, due, after, and the same fortnight with Lapse. The films scroll past on the left; the facts, the story
+   and the countdown stay in place and change as each film arrives. The countdown rolls each time:
+   14 → 5 days to go, 5 → 0 due today, 0 → 2 days late; then the commission */
+/* a film with a "Play with sound" button: it starts from the top with the voice and the browser's own controls;
+   when it ends, or was never started, it is a quiet picture again. `rest` says what the quiet film does */
+function talkie(screen, v, btn, rest = () => {}) {
+  const film = { loud: false };
+  const quiet = () => {
+    film.loud = false;
+    v.controls = false;
+    v.muted = true;
+    btn.hidden = false;
+    screen.classList.remove('is-loud');
+    screen.dataset.cursor = 'Play';
+  };
+  screen.addEventListener('click', () => {
+    if (film.loud) return;
+    film.loud = true;
+    v.muted = false;
+    v.controls = true;
+    v.currentTime = 0;
+    btn.hidden = true;
+    screen.classList.add('is-loud');
+    delete screen.dataset.cursor;
+    v.focus({ preventScroll: true });
+    v.play().catch(() => {});
+  });
+  v.addEventListener('ended', () => {
+    if (!film.loud) return;
+    const back = document.activeElement === v;
+    if (document.fullscreenElement === v) document.exitFullscreen();
+    quiet();
+    v.load(); // back to the cover
+    if (back) btn.focus({ preventScroll: true });
+    rest();
+  });
+  quiet();
+  return film;
+}
+
+/* phones and tablets: the cover waits, and nothing loads before the tap; the sound stops when it leaves the screen */
+{
+  const screen = $('.film__screen');
+  const v = $('.film__v');
+  if (v) {
+    const film = talkie(screen, v, $('.film__play', screen));
+    new IntersectionObserver(([e]) => film.loud && !e.isIntersecting && document.pictureInPictureElement !== v && v.pause(), { threshold: 0.3 }).observe(screen);
+  }
+}
+
 const casesEl = $('.cases');
 const casePages = casesEl ? $$('.case', casesEl) : [];
-// where each page sits before it sticks, from the top of the case file: the first under the file room,
-// the rest after the gap the room leaves (the gap isn't sticky, so its place can be read)
-const caseGap = casesEl && $('.cases__gap', casesEl);
-const caseOff = (k) => (k === 0 ? 0 : caseGap.offsetTop + caseGap.offsetHeight + (k - 1) * casePages[0].offsetHeight);
+const caseFigs = casePages.map((pg) => $('.case__media', pg));
+const caseHead = () => $('.cases__nav', casesEl).offsetHeight; // the films come to rest under the row along the top
 if (casesEl && casePages.length) {
   const pages = casePages;
   const N = pages.length;
   const nav = $('.cases__nav', casesEl);
-  // every page carries the section's row, with its own page struck through
-  pages.forEach((pg, i) => {
-    let row = $('.cases__nav', pg);
-    if (!row) {
-      row = nav.cloneNode(true);
-      row.setAttribute('aria-hidden', 'true');
-      const h = $('h2', row);
-      const t = document.createElement('p');
-      t.className = h.className;
-      t.innerHTML = h.innerHTML;
-      h.replaceWith(t);
-      $$('a', row).forEach((a) => (a.tabIndex = -1));
-      $('.case__in', pg).prepend(row);
-    }
-    $$('.cases__jump a', row).forEach((a, k) => a.classList.toggle('is-here', k === i));
-    $('[data-page]', row).textContent = `${String(i + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
-  });
+  const links = $$('.cases__jump a', nav);
+  const pageNo = $('[data-page]', nav);
 
-  // the pages are stuck on top of each other, so a jump goes to where a page sits before it sticks
-  const lifts = () => matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)').matches;
   casesEl.addEventListener(
     'click',
     (e) => {
-      const a = e.target.closest('.cases__jump a');
-      if (!a || !lifts()) return;
-      const k = pages.indexOf($(a.getAttribute('href')));
+      const k = links.indexOf(e.target.closest('.cases__jump a'));
       if (k < 0) return;
       e.preventDefault();
       e.stopPropagation();
-      const y = casesEl.getBoundingClientRect().top + scrollY + (k === 0 ? 0 : caseOff(k));
-      lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo(0, y);
+      const y = caseFigs[k].getBoundingClientRect().top + scrollY - caseHead();
+      lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo(0, y);
     },
     { capture: true }
   );
 
-  // the films: muted, looping, and only the page on top plays (a covered page still "intersects" the screen)
+  // the films: every page shows its own part of the Lapse film, muted, over and over (page 1 all of it, and with
+  // sound when asked); only the film whose story is showing plays
+  let voice = null;
   const films = pages.map((pg) => {
     const fig = $('.case__media', pg);
-    const src = fig?.dataset.video?.trim();
-    if (!src) return null;
+    if (!fig?.dataset.to) return null;
+    const { from, to, cover } = Object.fromEntries(Object.entries(fig.dataset).map(([k, x]) => [k, Number(x)]));
+    const btn = $('.film__play', fig);
     const v = document.createElement('video');
     v.muted = true;
-    v.loop = true;
     v.playsInline = true;
     v.preload = 'none';
     v.setAttribute('muted', '');
     v.setAttribute('playsinline', '');
-    v.setAttribute('aria-hidden', 'true');
-    if (fig.dataset.poster) v.poster = fig.dataset.poster;
-    v.src = src;
-    $('.case__screen', fig).append(v);
+    if (btn) v.setAttribute('aria-label', 'The Lapse film, 48 seconds, with voice and music');
+    else v.setAttribute('aria-hidden', 'true');
+    // phones never see these pages, so they don't pay for the covers
+    const wide = matchMedia('(min-width: 901px)');
+    const dress = () => wide.matches && !v.poster && (v.poster = fig.dataset.poster);
+    dress();
+    wide.addEventListener('change', dress);
+    // the sharper, lighter kind first; browsers that can't play it take the other
+    v.innerHTML = `<source src="/media/lapse-film-av1.mp4" type='video/mp4; codecs="av01.0.08M.08, mp4a.40.2"'><source src="/media/lapse-film.mp4" type="video/mp4">${btn ? '<track kind="captions" src="/media/lapse-film.vtt" srclang="en" label="English">' : ''}`;
+    $('.case__screen', fig).prepend(v);
+    // the picture carries on from its cover
+    const rest = () => {
+      v.currentTime = cover;
+      watch();
+    };
+    // if a quiet film does reach the very end, it goes round again (this has to hear about it before talkie does)
+    v.addEventListener('ended', () => {
+      if (film?.loud) return;
+      v.currentTime = from;
+      watch();
+    });
+    const film = btn && talkie($('.case__screen', fig), v, btn, rest);
+    if (film) voice = { film, v };
+    v.currentTime = cover;
+    // back to the start of the part two frames before it ends, so the next part never shows
+    const turn = (t) => !film?.loud && !v.seeking && t >= to - 0.1 && (v.currentTime = from);
+    if (v.requestVideoFrameCallback) {
+      const each = (_, m) => (turn(m.mediaTime), v.requestVideoFrameCallback(each));
+      v.requestVideoFrameCallback(each);
+    } else v.addEventListener('timeupdate', () => turn(v.currentTime));
     return v;
   });
   let fraf = 0;
   const watch = () => {
     fraf = 0;
+    if (!casesEl.offsetParent) return films.forEach((v) => v && !v.paused && v.pause());
     const H = innerHeight;
-    const shown = !!casesEl.offsetParent && !document.hidden;
-    const tops = pages.map((pg) => pg.getBoundingClientRect().top);
+    const head = caseHead();
+    const rs = caseFigs.map((f) => f.getBoundingClientRect());
+    // the film nearest its resting place is the one the text is about
+    let k = 0;
+    rs.forEach((r, i) => Math.abs(r.top - head) < Math.abs(rs[k].top - head) && (k = i));
+    if (rs[0].top < H * 0.9) show(k);
     films.forEach((v, i) => {
       if (!v) return;
-      const r = pages[i].getBoundingClientRect();
-      const covered = (i < N - 1 && tops[i + 1] < H * 0.45) || (i === 0 && store.getBoundingClientRect().bottom > H * 0.55);
-      const on = shown && !reduce && r.top < H * 0.6 && r.bottom > H * 0.4 && !covered;
+      const top = i === k && Math.min(rs[i].bottom, H) - Math.max(rs[i].top, head) > rs[i].height * 0.3;
+      if (voice?.v === v && voice.film.loud) {
+        // with sound on it stops once it has scrolled away, and waits to be started again
+        if (!top && !v.paused && ![document.fullscreenElement, document.pictureInPictureElement].includes(v)) v.pause();
+        return;
+      }
+      const on = !document.hidden && !reduce && !navigator.connection?.saveData && top;
       // the next page's film starts loading while this one plays
       if (on && films[i + 1] && films[i + 1].preload === 'none') films[i + 1].preload = 'auto';
       if (on && v.paused) v.play().catch(() => {});
       else if (!on && !v.paused) v.pause();
     });
   };
-  addEventListener('scroll', () => (fraf ||= requestAnimationFrame(watch)), { passive: true });
-  document.addEventListener('visibilitychange', watch);
-  addEventListener('resize', watch);
-  watch();
 
-  // a page arrives once: the facts rise, the story follows, then the countdown rolls through its days
+  // a part arrives: its facts and story take the place of the last one's, and its countdown rolls through its days
   const lapse = $('.case--lapse', casesEl);
   const odo = lapse ? $$('.fodo:not(.fodo--sep) > span', lapse) : [];
+  let now = -1;
+  let ticks = [];
   const roll = (pg) => {
+    ticks.forEach(clearTimeout);
+    ticks = [];
     const col = $('.case__roll > span', pg);
     if (col) {
       const steps = $$('i', col);
       const units = (pg.dataset.units || '').split('|');
       const unit = $('[data-unit]', pg);
-      steps.forEach((_, k) =>
-        setTimeout(() => {
-          col.style.transform = `translateY(${(-100 * k) / steps.length}%)`;
-          if (units[k] && unit) unit.textContent = units[k];
-        }, reduce ? 0 : 1100 + k * 620)
-      );
+      const at = (n) => {
+        col.style.transform = `translateY(${(-100 * n) / steps.length}%)`;
+        if (units[n] && unit) unit.textContent = units[n];
+      };
+      if (reduce) return at(steps.length - 1);
+      col.style.transition = 'none';
+      at(0);
+      col.offsetHeight; // the count starts from its first day again
+      col.style.transition = '';
+      ticks = steps.slice(1).map((_, n) => setTimeout(at, 550 + n * 480, n + 1));
     }
-    if (pg === lapse && odo.length && !reduce) gsap.to(odo, { yPercent: (i, el) => -5 * (10 + Number(el.dataset.d)), duration: 2.2, stagger: 0.1, ease: 'expo.out', delay: 1 });
+    if (pg === lapse && odo.length && !reduce) gsap.fromTo(odo, { yPercent: 0 }, { yPercent: (i, el) => -5 * (10 + Number(el.dataset.d)), duration: 1.7, stagger: 0.08, ease: 'expo.out', delay: 0.25, overwrite: true });
   };
-  const arrive = (pg) => {
-    if (pg.classList.contains('is-in')) return;
-    pg.classList.add('is-in');
-    roll(pg);
+  const show = (k) => {
+    if (k === now) return;
+    now = k;
+    pages.forEach((pg, i) => {
+      pg.classList.toggle('is-on', i === k);
+      pg.classList.toggle('is-past', i < k);
+    });
+    links.forEach((a, i) => {
+      a.classList.toggle('is-here', i === k);
+      i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    });
+    pageNo.textContent = `${String(k + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
+    roll(pages[k]);
   };
-  if (reduce) pages.forEach(arrive);
-  else {
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (arrive(e.target), io.unobserve(e.target))), { threshold: 0.4 });
-    pages.slice(1).forEach((pg) => io.observe(pg));
-    // the first page sits under the file room: it arrives as the room lifts off it
-    const lifted = () => {
-      if (!casesEl.offsetParent || store.getBoundingClientRect().bottom > innerHeight * 0.7) return;
-      arrive(pages[0]);
-      removeEventListener('scroll', lifted);
-    };
-    addEventListener('scroll', lifted, { passive: true });
-    lifted();
-  }
+
+  addEventListener('scroll', () => (fraf ||= requestAnimationFrame(watch)), { passive: true });
+  document.addEventListener('visibilitychange', watch);
+  addEventListener('resize', watch);
+  watch();
 }
 
 /* ═══════════ /03 on desktop: the cards scale to fit the window, so none is ever cut off at the bottom ═══════════ */
@@ -1788,8 +1861,13 @@ if (casesEl && casePages.length) {
   }
 }
 
+// computers: once the page has settled the photographs load ahead, so a fast scroll never meets an empty frame
+addEventListener('load', () =>
+  setTimeout(() => innerWidth > 900 && $$('.branches__track .bcard__photo, .art__photo').forEach((i) => (i.loading = 'eager')), 2500)
+);
+
 /* ═══════════ phones: /03 as posters ═══════════
-   Each branch poster borrows its drawing from the matching card; the dots follow the swipe */
+   Each branch poster borrows its photograph from the matching card; the dots follow the swipe */
 {
   const deck = $('.msc__deck');
   if (deck) {
@@ -1824,7 +1902,7 @@ if (casesEl && casePages.length) {
 /* ═══════════ scroll scenes ═══════════ */
 function scenes() {
   const mm = gsap.matchMedia();
-  // triggers are created out of page order (the case file before the pinned /03 and /04 above it):
+  // triggers are created out of page order (the sticky scroll before the pinned /03 and /04 above it):
   // measure them top to bottom on every refresh so each one counts the pins above it
   ScrollTrigger.addEventListener('refreshInit', () => ScrollTrigger.sort());
 
@@ -1845,22 +1923,11 @@ function scenes() {
   });
 
   mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
-    /* 2. the case file: each page slides up over the last, which sinks back a little and dims, like a file
-       going under the pile; the film on the arriving page settles into its frame */
-    casePages.forEach((pg, k) => {
-      const scr = $('.case__screen', pg);
-      const bg = $('.case__bg', pg);
-      // the first page settles as the case file scrolls into view
-      const st = () =>
-        k === 0
-          ? { trigger: casesEl, start: 'top bottom', end: 'top top', scrub: true }
-          : { trigger: casesEl, start: () => `top+=${caseOff(k)} bottom`, end: () => `top+=${caseOff(k)} top`, scrub: true, invalidateOnRefresh: true };
-      gsap.fromTo(scr, { scale: 0.86 }, { scale: 1, ease: 'none', scrollTrigger: st() });
-      gsap.fromTo(bg, { scale: 1.5 }, { scale: 1.22, ease: 'none', scrollTrigger: st() });
-      if (!k) return;
-      const prev = casePages[k - 1];
-      gsap.fromTo($('.case__in', prev), { scale: 1, yPercent: 0 }, { scale: 0.92, yPercent: -2, ease: 'none', scrollTrigger: st() });
-      gsap.fromTo($('.case__veil', prev), { opacity: 0 }, { opacity: 0.42, ease: 'none', scrollTrigger: st() });
+    /* 2. the sticky scroll: each film settles into its frame on its way up */
+    caseFigs.forEach((fig) => {
+      const st = () => ({ trigger: fig, start: 'top bottom', end: () => `top top+=${caseHead()}`, scrub: true, invalidateOnRefresh: true });
+      gsap.fromTo($('.case__screen', fig), { scale: 0.86 }, { scale: 1, ease: 'none', scrollTrigger: st() });
+      gsap.fromTo($('.case__bg', fig), { scale: 1.5 }, { scale: 1.22, ease: 'none', scrollTrigger: st() });
     });
 
     /* 3. branches: the cards roll past sideways */
@@ -1905,7 +1972,7 @@ function scenes() {
     /* 4. motor: the receipt prints, then the insurers line up */
     const lines = $$('[data-lines] li');
     const amts = $$('[data-lines] [data-amt]');
-    const rows = $$('[data-compare] li');
+    const rows = $$('[data-compare] .cmp');
     const mt = gsap.timeline({ scrollTrigger: { trigger: '.motor', start: 'top top', end: '+=150%', scrub: 0.6, pin: '.motor__pin' } });
     lines.forEach((li, i) => {
       const o = { k: 0 };
@@ -2227,11 +2294,13 @@ function loaderShow(loader, open) {
     const OPEN = BYE + 0.56;
     const r0 = D * 0.38;
     const grow = gsap.parseEase('power3.inOut');
+    const RING = far * 1.02;
+    gsap.set(ring, { width: RING * 2, height: RING * 2, left: cx - RING, top: cy - RING, scale: 0 });
     const ringAt = (p) => {
       const R = r0 + (far * 1.02 - r0) * grow(p);
       const q = Math.max(0, (p - 0.1) / 0.9);
       const h = Math.min(R, far * 1.02 * grow(q));
-      gsap.set(ring, { width: R * 2, height: R * 2, left: cx - R, top: cy - R, borderWidth: Math.max(0, R - h) });
+      gsap.set(ring, { scale: R / RING }); // a full disc: the hole in the mask below makes it a ring
       const mask = `radial-gradient(circle at ${cx}px ${cy}px, transparent ${Math.max(0, h - 0.5)}px, #000 ${h + 0.5}px)`;
       loader.style.webkitMaskImage = mask;
       loader.style.maskImage = mask;

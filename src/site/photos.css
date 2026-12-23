@@ -1,0 +1,146 @@
+/* ═══════════════════════ real photographs in place of the drawings ═══════════════════════
+   Cut by promo/site-photos.py into public/img/photo; where each came from: promo/site-photos.json */
+
+/* the open client file at the top: the thing insured, under the file's own colour */
+.cover {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--c, var(--a)) 45%, rgba(0, 0, 0, 0.35)) 0%, transparent 34%),
+    linear-gradient(0deg, color-mix(in srgb, var(--c, var(--a)) 72%, #000) 6%, color-mix(in srgb, var(--c, var(--a)) 62%, transparent) 46%, transparent 86%),
+    var(--photo, none) center / cover no-repeat,
+    var(--c, var(--a));
+}
+.cover::after {
+  display: none;
+}
+.cover__ini {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* the insurance cards: the photograph takes whatever room the card has left */
+.branches .bcard__art {
+  flex: 1 1 100px;
+  height: auto;
+  min-height: 100px;
+  max-height: 230px;
+}
+.bcard__art--fam .bcard__photo,
+.bcard__art--wiba .bcard__photo {
+  object-position: 50% 12%;
+}
+.bcard__art .bcard__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bcard__art .bcard__chips b {
+  color: #111;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+
+/* the morning list */
+.art__img {
+  isolation: isolate;
+}
+.art__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.art--life .art__photo,
+.art--comm .art__photo {
+  object-position: 50% 16%;
+}
+.art__img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 26%),
+    linear-gradient(0deg, color-mix(in srgb, var(--c) 45%, #000) 4%, color-mix(in srgb, var(--c) 50%, rgba(0, 0, 0, 0.4)) 26%, transparent 62%);
+}
+.art__k,
+.art__s {
+  opacity: 1;
+}
+.art--cert {
+  --c: #8a6a2c;
+}
+.art--cert .art__img {
+  color: #fff;
+  justify-content: flex-start;
+  box-shadow: none;
+}
+.art--cert .plate {
+  margin: auto 0 4px;
+}
+.art--val .art__big {
+  margin-top: auto;
+}
+
+/* the book covers */
+.vol__cover {
+  position: relative;
+  background: var(--c);
+}
+.vol__cover img,
+.vol__cover::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vol__cover::before {
+  content: '';
+  z-index: 1;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--c) 45%, #000) 0%, rgba(0, 0, 0, 0.28) 24%, transparent 46%),
+    linear-gradient(0deg, color-mix(in srgb, var(--c) 52%, #000) 12%, color-mix(in srgb, var(--c) 45%, rgba(0, 0, 0, 0.45)) 32%, transparent 58%);
+}
+.vol__cover svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* faces */
+.avatar,
+.mday__av {
+  overflow: hidden;
+}
+.avatar img,
+.mday__av img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* phones: the photograph sits across the poster like a print */
+@media (max-width: 760px) {
+  .branches .msc__art .bcard__art {
+    height: 100%;
+    max-height: none;
+    overflow: visible;
+    transform: none;
+  }
+  .msc__art .bcard__photo {
+    inset: 0 13%;
+    width: 74%;
+    border: 5px solid #fff;
+    border-radius: 4px;
+    box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.5);
+  }
+  .msc__art {
+    bottom: -68px;
+    height: 140px;
+  }
+  .msc__line {
+    padding-bottom: 22px;
+  }
+}

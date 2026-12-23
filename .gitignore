@@ -15,3 +15,10 @@ supabase/.branches/
 # system files
 .DS_Store
 Thumbs.db
+
+# work kept on this computer: the film sources (very large), another project, and editor settings
+promo/*
+!promo/site-photos.py
+!promo/site-photos.json
+nocturne/
+.claude/

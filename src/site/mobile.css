@@ -43,23 +43,23 @@
 }
 
 /* ---------- /04 on every screen: any insurer can go on the receipt ---------- */
-.compare li {
+.compare .cmp {
   cursor: pointer;
   transition: background 0.3s, box-shadow 0.3s, color 0.3s;
 }
-.compare li.is-best {
+.compare .cmp.is-best {
   background: rgba(255, 255, 255, 0.6);
   box-shadow: none;
 }
-.compare li:hover {
+.compare .cmp:hover {
   background: rgba(255, 255, 255, 0.85);
 }
-.compare li.is-pick {
+.compare .cmp.is-pick {
   background: #fff;
   box-shadow: 0 0 0 1.5px var(--ink);
 }
 /* the insurer's mark now comes first in each row, so "Best price" is found by the name's own span */
-.compare li > span:first-of-type small {
+.compare .cmp > span:first-of-type small {
   display: block;
   font-size: 10.5px;
   font-weight: 800;
@@ -67,7 +67,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.compare li:focus-visible {
+.compare .cmp:focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 2px;
 }
@@ -211,7 +211,7 @@
     margin-top: 4px;
     text-align: center;
     font-size: 13.5px;
-    color: #6f6e68;
+    color: #696861;
   }
   .menu-open,
   .menu-open body {
@@ -564,7 +564,7 @@
   .mshelf__note small {
     display: block;
     font-size: 13px;
-    color: #5d5d8f;
+    color: #4c4c7c;
   }
   .mshelf__dots {
     display: flex;
@@ -776,7 +776,7 @@
     margin-top: 6px;
     font-size: 17px;
     line-height: 1.3;
-    color: #7c7c88;
+    color: #6a6a76;
   }
   .mshelf__num {
     display: flex;
@@ -795,7 +795,7 @@
   .mshelf__num small {
     font-size: 14px;
     font-weight: 600;
-    color: #7c7c88;
+    color: #6a6a76;
   }
   .mshelf.is-late .mshelf__num b {
     color: var(--red);
@@ -886,7 +886,7 @@
   .mwal__title small {
     display: block;
     font-size: 13.5px;
-    color: #6f6e68;
+    color: #696861;
   }
   /* the wallet: its dark inside, the papers, the front pocket over them */
   .mwal__wallet {
@@ -1024,7 +1024,7 @@
     margin-top: 12px;
     font-size: 15px;
     font-weight: 600;
-    color: #a3a29b;
+    color: #74736d;
   }
   .mwal__list {
     margin-top: 10px;
@@ -1111,12 +1111,12 @@
     display: block;
     margin-top: 2px;
     font-size: 12px;
-    color: #a3a29b;
+    color: #74736d;
   }
   .mwal__foot {
     margin-top: 18px;
     font-size: 13.5px;
-    color: #6f6e68;
+    color: #696861;
   }
   /* coming in: the papers rise out of the pocket, then the rows */
   .mwal.is-wait .mwal__card {
@@ -1189,7 +1189,7 @@
     line-height: 0.8;
     letter-spacing: -0.01em;
     text-transform: uppercase;
-    color: #5c5b56;
+    color: #77756f;
   }
   /* the words that matter in white; "every" stays the grey of the room */
   .msc__giant span:nth-child(even) {
@@ -1284,7 +1284,7 @@
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #6f6e68;
+    color: #696861;
   }
   .msc__name {
     margin-top: 12px;
@@ -1335,6 +1335,7 @@
     color: #f6d64f;
   }
   .msc__line {
+    color: var(--l, inherit);
     margin-top: auto;
     padding: 0 18px 46px;
     text-align: center;
@@ -1539,7 +1540,7 @@
   .motor .compare::-webkit-scrollbar {
     display: none;
   }
-  .motor .compare li {
+  .motor .compare .cmp {
     position: relative;
     flex: none;
     display: flex;
@@ -1567,13 +1568,13 @@
     font-style: normal;
     font-weight: 800;
   }
-  .motor .compare li > span:first-of-type {
+  .motor .compare .cmp > span:first-of-type {
     margin-top: 12px;
     font-size: 14.5px;
     font-weight: 700;
     color: #2e3b49;
   }
-  .motor .compare li > span:first-of-type small {
+  .motor .compare .cmp > span:first-of-type small {
     margin-top: 2px;
     font-size: 10.5px;
   }
@@ -1585,7 +1586,7 @@
     padding-top: 8px;
     font-size: 20px;
   }
-  .motor .compare li::after {
+  .motor .compare .cmp::after {
     content: '';
     position: absolute;
     right: 12px;
@@ -1595,18 +1596,18 @@
     border-radius: 50%;
     box-shadow: inset 0 0 0 1.5px rgba(17, 17, 17, 0.2);
   }
-  .motor .compare li.is-pick {
+  .motor .compare .cmp.is-pick {
     background: #111;
     color: #fff;
   }
-  .motor .compare li.is-pick .compare__ab {
+  .motor .compare .cmp.is-pick .compare__ab {
     background: rgba(255, 255, 255, 0.14);
     color: #fff;
   }
-  .motor .compare li.is-pick > span:first-of-type {
+  .motor .compare .cmp.is-pick > span:first-of-type {
     color: #c9c7c0;
   }
-  .motor .compare li.is-pick::after {
+  .motor .compare .cmp.is-pick::after {
     background: #fff
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
       center / 12px no-repeat;
@@ -1677,7 +1678,7 @@
     padding: 0 14px;
     border-radius: 999px;
     background: #f1f0ec;
-    color: #6f6e68;
+    color: #696861;
     font-size: 13px;
     font-weight: 700;
     -webkit-tap-highlight-color: transparent;
@@ -1690,7 +1691,7 @@
   .paper__car {
     margin: 14px 0 4px;
     font-size: 13px;
-    color: #6f6e68;
+    color: #696861;
   }
   .paper__lines li {
     padding: 13px 0;
@@ -1832,7 +1833,7 @@
   .mday__i time small {
     font-size: 11px;
     font-weight: 600;
-    color: #8b8b86;
+    color: #6e6e69;
   }
   /* now: a black line beside the card, as in the reference */
   .mday__i.is-now::before {
@@ -1861,7 +1862,7 @@
   .mday__when {
     font-size: 12px;
     font-weight: 600;
-    color: rgba(17, 17, 17, 0.55);
+    color: rgba(17, 17, 17, 0.68);
   }
   .mday__card h3 {
     margin-top: 6px;
@@ -1899,7 +1900,7 @@
   .mday__who small {
     display: block;
     font-size: 11.5px;
-    color: rgba(17, 17, 17, 0.58);
+    color: rgba(17, 17, 17, 0.68);
   }
   .mday__go {
     position: absolute;
@@ -2184,7 +2185,7 @@
   .ptabs button {
     padding: 14px 0 12px;
     border-bottom: 2px solid transparent;
-    color: #a3a29b;
+    color: #74736d;
     font-family: var(--heavy);
     font-size: 17px;
     font-weight: 800;
@@ -2261,7 +2262,7 @@
   }
   .pricing .sched__rows > div:first-child dd {
     margin-top: 6px;
-    color: #6f6e68;
+    color: #696861;
     font-size: 15px;
   }
   /* what it covers: rows with a tick in a soft circle, as in the reference */

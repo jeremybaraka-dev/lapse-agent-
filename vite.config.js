@@ -19,6 +19,7 @@ const CSP = [
   'upgrade-insecure-requests',
 ].join('; ');
 
+const FIRST_FONTS = /(archivo-latin-wdth|manrope-latin-wght)-normal-[^/]+\.woff2$/;
 const PAGES = ['/', '/privacy.html', '/terms.html'];
 const escHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -44,16 +45,21 @@ function site(mode) {
           .replaceAll('__SITE_URL__', escHtml(url))
           .replaceAll('__CONTACT__', contact ? `<a href="mailto:${escHtml(contact)}">${escHtml(contact)}</a>` : 'the form on <a href="/#demo">our home page</a>');
         // without the address, links that must be absolute are left out rather than left wrong
+        if (!url) out = out.replace(/\n\s*<!-- what the page is about[^>]*-->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
         if (!url) out = out.replace(/\n\s*<link rel="canonical"[^>]*>/g, '').replace(/\n\s*<meta property="og:url"[^>]*>/g, '');
+        // the two fonts the first screen is set in start downloading at once, instead of after the stylesheet
+        const fonts = Object.keys(ctx.bundle || {}).filter((f) => FIRST_FONTS.test(f));
+        if (build && /<body class="site/.test(out)) out = out.replace('</title>', `</title>${fonts.map((f) => `\n    <link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin />`).join('')}`);
         if (build) out = out.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`);
         return out;
       },
     },
     generateBundle() {
+      // dashboard.html carries its own noindex; it isn't blocked here, or search engines could never read that
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\n# the desk is a private app, not a page to index\nDisallow: /dashboard.html\n${url ? `\nSitemap: ${url}/sitemap.xml\n` : ''}`,
+        source: `User-agent: *\nAllow: /\n${url ? `\nSitemap: ${url}/sitemap.xml\n` : ''}`,
       });
       if (url)
         this.emitFile({

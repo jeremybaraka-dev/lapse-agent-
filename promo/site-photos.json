@@ -1,0 +1,95 @@
+{
+ "photos": [
+  {
+   "name": "medical",
+   "from": "https://images.nappy.co/photo/1-HtbhrKXYjKPEkplb8Az.jpg",
+   "licence": "CC0 (nappy.co)",
+   "by": ""
+  },
+  {
+   "name": "life",
+   "from": "https://images.nappy.co/photo/tYhcUI_MesdSF12T0Z4S-.jpg",
+   "licence": "CC0 (nappy.co)",
+   "by": ""
+  },
+  {
+   "name": "wiba",
+   "from": "https://www.rawpixel.com/image/9658400/image-people-public-domain-black",
+   "licence": "CC0 / public domain (rawpixel.com, found through Openverse)",
+   "by": ""
+  },
+  {
+   "name": "suit",
+   "from": "https://images.nappy.co/photo/5ChqIJeCtA5-GcyU8IyIz.jpg",
+   "licence": "CC0 (nappy.co)",
+   "by": ""
+  },
+  {
+   "name": "keys",
+   "from": "https://www.rawpixel.com/image/5927317/photo-image-public-domain-hand-person",
+   "licence": "CC0 / public domain (rawpixel.com, found through Openverse)",
+   "by": ""
+  },
+  {
+   "name": "mech",
+   "from": "https://www.rawpixel.com/image/9658224/image-person-public-domain-2022",
+   "licence": "CC0 / public domain (rawpixel.com, found through Openverse)",
+   "by": ""
+  },
+  {
+   "name": "shop",
+   "from": "https://images.nappy.co/photo/3cj7kbiwrH4TTyg9Fzx-_.jpg",
+   "licence": "CC0 (nappy.co)",
+   "by": ""
+  },
+  {
+   "name": "chase",
+   "from": "https://images.nappy.co/photo/mV1RM04Sju9RBPK-CZLtm.jpg",
+   "licence": "CC0 (nappy.co)",
+   "by": ""
+  },
+  {
+   "name": "light",
+   "from": "https://www.rawpixel.com/image/560230/car-rearlight-close",
+   "licence": "CC0 / public domain (rawpixel.com, found through Openverse)",
+   "by": "Markus Spiske"
+  },
+  {
+   "name": "meet",
+   "from": "https://images.nappy.co/photo/BxCCEctTj-WftUYWZ9wfb.jpg",
+   "licence": "CC0 (nappy.co)",
+   "by": ""
+  },
+  {
+   "name": "call",
+   "from": "https://images.nappy.co/photo/S0AsPAI87ENDVjnTs4K1f.jpg",
+   "licence": "CC0 (nappy.co)",
+   "by": ""
+  },
+  {
+   "name": "type",
+   "from": "https://images.nappy.co/photo/0sy4dG22RGmcDBtVPXMDP.jpg",
+   "licence": "CC0 (nappy.co)",
+   "by": ""
+  },
+  {
+   "name": "family",
+   "from": "https://images.nappy.co/photo/2lwgPr5YEFTyGxZSIhDTG.jpg",
+   "licence": "CC0 (nappy.co)",
+   "by": ""
+  },
+  {
+   "name": "laptop",
+   "from": "https://images.nappy.co/photo/EefSQF6Ka0nyQ8K9SRtHX.jpg",
+   "licence": "CC0 (nappy.co)",
+   "by": ""
+  },
+  {
+   "name": "desk",
+   "from": "https://images.nappy.co/photo/KndWXt0ceyVNo3VriKxlE.jpg",
+   "licence": "CC0 (nappy.co)",
+   "by": ""
+  }
+ ],
+ "also": "car, house, plane, chai, clock, hat and key are the Unsplash photos listed in collage/photos.json; the faces are listed in reel/clips.json"
+}

@@ -83,6 +83,7 @@ The security headers are already set in `public/_headers` (Netlify, Cloudflare) 
 | The site | `index.html`, `src/site/` |
 | The desk | `dashboard.html`, `src/app/` |
 | Privacy, terms, not found | `privacy.html`, `terms.html`, `404.html` |
-| Films on the /02 case file | `public/media/` (swap them via `data-video` in `index.html`) |
+| The photographs on the first page | `public/img/photo/` (cut by `promo/site-photos.py`, sources in `promo/site-photos.json`, styled in `src/site/photos.css`) |
+| The film on the first page | `public/media/lapse-film*` (its sources stay on the maker’s computer, in `promo/`; shown by the sticky scroll and `.film` in `index.html`) |
 | Database and policies | `supabase/schema.sql` |
 | Demo-request emails | `supabase/functions/book-demo/` |
